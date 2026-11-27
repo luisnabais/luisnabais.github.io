@@ -2,8 +2,8 @@
 AUTHOR = 'Luís Nabais'
 SITENAME = 'Luís Nabais'
 SITETITLE = 'Luís Nabais'
-SITESUBTITLE = ' 🇵🇹 DevOps engineer, Linux specialist and trainer.<br />Passionate about Open Source, running, bodyweight fitness and travelling.'
-SITEDESCRIPTION = 'DevOps engineer, Linux specialist and trainer. Passionate about Open Source, running, bodyweight fitness and travelling.'
+SITESUBTITLE = ' 🇵🇹 DevOps engineer focused on observability, Linux specialist.<br />Passionate about Open Source, running, fitness, electric mobility and travelling.'
+SITEDESCRIPTION = 'DevOps engineer focused on observability, Linux specialist. Passionate about Open Source, running, fitness, electric mobility and travelling.'
 SITELOGO = 'images/profile.png'
 
 # Locale and Timezone
