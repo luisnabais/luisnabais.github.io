@@ -12,7 +12,6 @@ DEFAULT_LANG = 'en'
 
 # Theme Settings
 THEME = 'themes/nabais'
-STYLESHEET_URL = 'theme/css/style.css'
 
 # Paths and URLs
 PATH = 'content'
@@ -42,11 +41,6 @@ AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
 # Navigation
-MAIN_MENU = True
-MENUITEMS = (
-    ('Blog', '/blog'),
-)
-
 LINKS = (
     ('Home', '/'),
     ('Blog', '/blog'),
@@ -60,20 +54,12 @@ SOCIAL = (
     ("gitlab",   "https://gitlab.com/luisnabais"),
 )
 
-# Pagination
-DEFAULT_PAGINATION = 10
-
-
 # Templates
-DIRECT_TEMPLATES = ['index', 'blog_index']
+# The home page is content/pages/about.md (save_as: index.html),
+# so only the blog index is generated as a direct template.
+DIRECT_TEMPLATES = ['blog_index']
 BLOG_INDEX_SAVE_AS = 'blog/index.html'
-PAGINATED_TEMPLATES = {'index': None, 'blog_index': None}
 
-# Uncomment to use relative URLs in development
-# RELATIVE_URLS = True
-
-# Publish settings
-SITEURL = 'https://nabais.eu'
-DOMAIN = SITEURL
-FEED_DOMAIN = SITEURL
-HTTPS = True
+# Development: links are root-relative so the site works on localhost.
+# Production values live in publishconf.py.
+SITEURL = ''

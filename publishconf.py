@@ -1,5 +1,5 @@
-# This file is only used if you use `make publish` or
-# explicitly specify it as your config file.
+# Production settings, used by `make publish` and the CI workflow.
+# Everything is inherited from pelicanconf.py; only overrides go here.
 
 import os
 import sys
@@ -7,16 +7,10 @@ import sys
 sys.path.append(os.curdir)
 from pelicanconf import *
 
-# If your site is available via HTTPS, make sure SITEURL begins with https://
 SITEURL = 'https://nabais.eu'
-DOMAIN = SITEURL
-FEED_DOMAIN = SITEURL
-HTTPS = True
 RELATIVE_URLS = False
 
-FEED_ALL_ATOM = "feeds/all.atom.xml"
-CATEGORY_FEED_ATOM = "feeds/{slug}.atom.xml"
+FEED_DOMAIN = SITEURL
+FEED_ALL_ATOM = 'feeds/all.atom.xml'
 
 DELETE_OUTPUT_DIRECTORY = True
-
-# Following items are often useful when publishing

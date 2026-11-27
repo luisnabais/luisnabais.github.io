@@ -39,7 +39,6 @@ Any change committed directly to `main` will be lost on the next deploy.
 ├── pelicanconf.py     # Development settings (used by default)
 ├── publishconf.py     # Production settings (absolute URLs, feeds)
 ├── Makefile           # Shortcuts for common Pelican commands
-├── tasks.py           # Same shortcuts, for the `invoke` tool
 └── requirements.txt   # Pinned Python dependencies
 ```
 
