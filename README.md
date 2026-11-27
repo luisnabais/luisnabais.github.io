@@ -16,7 +16,7 @@ The repository has two branches with different purposes:
 On every push to `source`, the GitHub Actions workflow ([.github/workflows/pelican.yml](.github/workflows/pelican.yml)):
 
 1. Installs the Python dependencies from `requirements.txt`.
-2. Builds the site with `pelican content` into `output/`.
+2. Builds the site with production settings (`pelican content -s publishconf.py`) into `output/`.
 3. Publishes `output/` to the `main` branch (with the `nabais.eu` CNAME) using [`peaceiris/actions-gh-pages`](https://github.com/peaceiris/actions-gh-pages).
 
 ```
@@ -129,7 +129,7 @@ Put images in `content/images/` and reference them from Markdown with:
    git push origin source
    ```
 
-4. Follow the build in the repository's **Actions** tab. When it finishes, the new version is live at [nabais.eu](https://nabais.eu) within a minute or two.
+4. Follow the build in the repository's **Actions** tab (a deploy can also be triggered manually there, with **Run workflow**). When it finishes, the new version is live at [nabais.eu](https://nabais.eu) within a minute or two.
 
 GitHub Pages must be configured (**Settings → Pages**) to serve from the `main` branch, root folder.
 
