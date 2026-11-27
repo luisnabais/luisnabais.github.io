@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>{% block title %}{{ SITENAME|striptags }}{% endblock %}</title>
     <meta name="description" content="{% block description %}{{ SITEDESCRIPTION|striptags }}{% endblock %}">
     {% if FEED_ALL_ATOM %}
@@ -16,12 +17,12 @@
 </head>
 
 <body>
-    <div class="container">
+    <div class="layout">
         <aside class="sidebar">
             {% include "partial/sidebar.html" %}
         </aside>
-        <div class="main-content">
-            <main>
+        <div class="main">
+            <main class="content">
                 {% block content %}{% endblock %}
             </main>
             {% include "partial/footer.html" %}

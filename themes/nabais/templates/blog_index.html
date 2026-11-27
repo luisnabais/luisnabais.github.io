@@ -2,31 +2,24 @@
 {% block title %}Blog - {{ SITENAME|striptags }}{% endblock %}
 
 {% block content %}
-<section class="blog-index">
-    <h1 id="site-title">Blog</h1>
+<header class="page-header">
+    <h1 class="page-title">Blog</h1>
+</header>
+
+<ul class="post-list">
     {% for article in articles %}
-    <article class="blog-entry">
-        <h2 class="entry-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
-        <div class="entry-meta">
-            <time class="published" datetime="{{ article.date.isoformat() }}">
-                {{ article.locale_date }}
-            </time>
-            {% if article.category %}
-            <span class="category">In {{ article.category }}</span>
-            {% endif %}
-        </div>
-        <div class="entry-content summary">
-            {{ article.summary }}
-        </div>
-        <a href="{{ SITEURL }}/{{ article.url }}" class="read-more">Read more</a>
-        {% if article.tags %}
-        <div class="tags">
-            {% for tag in article.tags %}
-            <span class="tag">{{ tag }}</span>
-            {% endfor %}
-        </div>
+    <li class="post-item">
+        <p class="meta">
+            <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+            {% if article.category %}<span aria-hidden="true">·</span> {{ article.category }}{% endif %}
+        </p>
+        <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+        {% if article.summary %}
+        <div class="post-summary">{{ article.summary }}</div>
         {% endif %}
-    </article>
+    </li>
+    {% else %}
+    <li class="meta">No posts yet.</li>
     {% endfor %}
-</section>
+</ul>
 {% endblock %}
