@@ -52,6 +52,13 @@ SOCIAL = (
     ("x-twitter", "https://x.com/luis_nabais"),
     ("github",   "https://github.com/luisnabais"),
     ("gitlab",   "https://gitlab.com/luisnabais"),
+    ("codeberg", "https://codeberg.org/luisnabais"),
+)
+
+# Referral links: shown next to the social icons, but not marked as
+# profiles (rel="me"). Format: (Font Awesome brand icon, URL, label)
+REFERRALS = (
+    ("tesla", "https://ts.la/lus825169", "Tesla referral"),
 )
 
 # Templates

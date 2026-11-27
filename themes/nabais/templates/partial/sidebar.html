@@ -27,7 +27,7 @@
     </nav>
     {% endif %}
 
-    {% if SOCIAL %}
+    {% if SOCIAL or REFERRALS %}
     <ul class="social">
     {% for name, link in SOCIAL %}
     <li>
@@ -37,6 +37,18 @@
             target="_blank"
             aria-label="{{ name }}">
         <i class="fa-brands fa-{{ name }}"></i>
+        </a>
+    </li>
+    {% endfor %}
+    {% for icon, link, label in REFERRALS %}
+    <li>
+        <a class="sc-{{ icon }}"
+            rel="sponsored noopener"
+            href="{{ link }}"
+            target="_blank"
+            title="{{ label }}"
+            aria-label="{{ label }}">
+        <i class="fa-brands fa-{{ icon }}"></i>
         </a>
     </li>
     {% endfor %}
