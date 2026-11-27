@@ -1,11 +1,16 @@
 /* ==========================================================================
    nabais theme
    Minimal two-column layout: fixed sidebar + readable content column.
-   Light and dark mode follow the visitor's system preference.
+   Light and dark mode follow the visitor's system preference, unless they
+   pick one with the toggle (stored as <html data-theme="light|dark">).
    ========================================================================== */
 
 /* --- Design tokens ------------------------------------------------------- */
 :root {
+    color-scheme: light;
+    --icon-sun: none;
+    --icon-moon: block;
+
     --bg: #ffffff;
     --text: #1f2328;
     --muted: #656d76;
@@ -26,18 +31,43 @@
     --radius: 6px;
 }
 
+/* Dark palette: soft greys rather than near-black, so the sidebar stays
+   distinct from the content. Applied when the system prefers dark (and the
+   visitor has not chosen light), or when the visitor has chosen dark. */
 @media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #0d1117;
-        --text: #e6edf3;
-        --muted: #9198a1;
-        --border: #30363d;
-        --accent: #4493f8;
-        --code-bg: #161b22;
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --icon-sun: block;
+        --icon-moon: none;
 
-        --sidebar-bg: #010409;
-        --sidebar-muted: #9198a1;
+        --bg: #1b1e22;
+        --text: #dde1e6;
+        --muted: #9aa3ad;
+        --border: #30353c;
+        --accent: #6ea8fe;
+        --code-bg: #24282e;
+
+        --sidebar-bg: #131518;
+        --sidebar-text: #e6e9ed;
+        --sidebar-muted: #9aa3ad;
     }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --icon-sun: block;
+    --icon-moon: none;
+
+    --bg: #1b1e22;
+    --text: #dde1e6;
+    --muted: #9aa3ad;
+    --border: #30353c;
+    --accent: #6ea8fe;
+    --code-bg: #24282e;
+
+    --sidebar-bg: #131518;
+    --sidebar-text: #e6e9ed;
+    --sidebar-muted: #9aa3ad;
 }
 
 /* --- Base ---------------------------------------------------------------- */
@@ -205,6 +235,36 @@ img {
     background: var(--sidebar-hover);
     transform: translateY(-2px);
 }
+
+/* Light/dark toggle */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-top: 1rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: none;
+    color: var(--sidebar-muted);
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--sidebar-text);
+    background: var(--sidebar-hover);
+}
+
+.theme-toggle svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.theme-toggle .icon-sun { display: var(--icon-sun); }
+.theme-toggle .icon-moon { display: var(--icon-moon); }
 
 /* --- Page headers and metadata ------------------------------------------- */
 .page-header {
