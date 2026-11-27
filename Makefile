@@ -39,6 +39,8 @@ help:
 	@echo '   make serve-global [SERVER=0.0.0.0]  serve (as root) to $(SERVER):80    '
 	@echo '   make devserver [PORT=8000]          serve and regenerate together      '
 	@echo '   make devserver-global               regenerate and serve on 0.0.0.0    '
+	@echo '   make deploy                         push source, wait for CI, mirror   '
+	@echo '   make mirror                         copy main (built by CI) to mirrors '
 	@echo '                                                                          '
 	@echo 'Deployment is done by CI on every push to the source branch.              '
 	@echo '                                                                          '
@@ -70,5 +72,34 @@ devserver-global:
 publish:
 	"$(PELICAN)" "$(INPUTDIR)" -o "$(OUTPUTDIR)" -s "$(PUBLISHCONF)" $(PELICANOPTS)
 
+# --- Deploy and backup mirrors -----------------------------------------------
+# The origin remote fetches from GitHub and pushes to GitHub plus the backup
+# mirrors. CI builds the site and pushes the main branch to GitHub only.
 
-.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish
+DEPLOY_TIMEOUT ?= 600
+
+# Push source everywhere, wait for CI to update main on GitHub, then mirror it.
+deploy:
+	@before=$$(git ls-remote origin refs/heads/main | cut -f1); \
+	git push origin source || exit 1; \
+	echo "Waiting for CI to update main (up to $(DEPLOY_TIMEOUT)s)..."; \
+	elapsed=0; \
+	while [ $$elapsed -lt $(DEPLOY_TIMEOUT) ]; do \
+		sleep 10; elapsed=$$((elapsed + 10)); \
+		now=$$(git ls-remote origin refs/heads/main | cut -f1); \
+		if [ -n "$$now" ] && [ "$$now" != "$$before" ]; then \
+			echo "main updated by CI after $${elapsed}s."; exit 0; \
+		fi; \
+	done; \
+	echo "Timed out waiting for CI. Check the Actions tab on GitHub, then run 'make mirror'."; \
+	exit 1
+	@$(MAKE) --no-print-directory mirror
+
+# Copy main (built by CI) from GitHub to every push URL of origin.
+# Safe to run on its own, e.g. if `make deploy` stopped halfway.
+mirror:
+	git fetch origin
+	git push origin refs/remotes/origin/main:refs/heads/main
+
+
+.PHONY: html help clean regenerate serve serve-global devserver devserver-global publish deploy mirror

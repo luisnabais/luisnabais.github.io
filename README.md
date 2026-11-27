@@ -131,6 +131,19 @@ Put images in `content/images/` and reference them from Markdown with:
 
 GitHub Pages must be configured (**Settings → Pages**) to serve from the `main` branch, root folder.
 
+### Backup mirrors
+
+The `origin` remote fetches from GitHub, but has extra push URLs (Codeberg, GitLab and a self-hosted Forgejo), so pushing `source` updates all of them at once. Mirrors are backups only: nothing is built or deployed from them.
+
+CI pushes the generated `main` branch to GitHub only. Two Makefile targets, run from your machine with your own Git credentials, keep the mirrors complete:
+
+| Command       | What it does |
+|---------------|--------------|
+| `make deploy` | Pushes `source` everywhere, waits for CI to update `main` on GitHub (up to 10 minutes, change with `DEPLOY_TIMEOUT=900`), then runs `make mirror` |
+| `make mirror` | Copies `main` from GitHub to every mirror. Run it on its own if `make deploy` stopped halfway |
+
+If a mirror is unreachable, Git reports the error for that URL and still pushes to the others.
+
 ## Updating dependencies
 
 Dependencies are pinned in `requirements.txt`. To check for newer versions:
