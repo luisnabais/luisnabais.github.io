@@ -8,7 +8,7 @@ save_as: index.html
 ### Personal Life
 I love technology, knowledge sharing (I think that's the origin of my taste in Open Source since teenager), sports and travelling.
 
-I'm a big fan of a healty lifestyle and I practice sports daily, mostly running and calisthenics (strength/resistance bodyweight exercises).
+I'm a big fan of a healthy lifestyle and I practice sports daily, mostly running and calisthenics (strength/resistance bodyweight exercises).
 A great part of my motivation and leadership skills, which I use daily, come from what I learn from sports, mainly when running.
 
 
@@ -30,7 +30,7 @@ I have a very practical and positive mindset, directed to growth. I work easily 
 I'm fascinated about human potential and seeing motivated people, setting and beating higher goals.
 
 It's amazing to see someone beating their goals, which earlier seemed impossible, like running long distances or with a faster pace.
-I apply the same principles daily, constantly trying to grow, be a better version of myself. I constantly explore new technologies, read books, blogs and articles on many subjects, whether are from my known areas or not, to get out of my confort zone and open new doors.
+I apply the same principles daily, constantly trying to grow, be a better version of myself. I constantly explore new technologies, read books, blogs and articles on many subjects, whether are from my known areas or not, to get out of my comfort zone and open new doors.
 I'm very motivated and positive and I love to expand it to other people.
 
 <br />
@@ -38,5 +38,5 @@ I'm very motivated and positive and I love to expand it to other people.
 Some fun facts about me:
 
 * My first computer was a ZX Spectrum 48K (thank you, dad, for presenting it to me while I was so young), where I met the world of programming, for the first time.
-* I've ran many (I lost count, but should be about 20-30) half-marathons (21.097 km) and two full marathons (42.195 km).
-* I truly believe that people can do anything they set their minds into, if they really desire it and fight for it.
+* I've run many (I lost count, but should be about 20-30) half-marathons (21.097 km) and two full marathons (42.195 km).
+* I truly believe that people can do anything they set their minds to, if they really desire it and fight for it.

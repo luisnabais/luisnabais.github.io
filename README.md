@@ -34,8 +34,7 @@ Any change committed directly to `main` will be lost on the next deploy.
 │   ├── pages/         # Static pages (Markdown) → /<slug>.html
 │   └── images/        # Images copied as-is to the site
 ├── themes/
-│   ├── nabais/        # Active theme (Jinja2 templates + CSS)
-│   └── nabais-x/      # Alternative theme (not in use)
+│   └── nabais/        # Site theme (Jinja2 templates + CSS)
 ├── pelicanconf.py     # Development settings (used by default)
 ├── publishconf.py     # Production settings (absolute URLs, feeds)
 ├── Makefile           # Shortcuts for common Pelican commands
