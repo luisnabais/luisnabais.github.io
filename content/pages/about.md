@@ -16,7 +16,7 @@ That curiosity naturally found its way into my homelab, where I run Home Assista
 
 ### What do I do?
 I'm a DevOps Engineer with a strong focus on **observability**. My job is to make systems visible and understandable: collecting metrics, traces and logs, deploying and tuning the agents that gather them, and turning all that data into dashboards and alerts that actually help teams act.
-I work mostly with **Grafana**, **Prometheus**, **Loki** and **Elasticsearch**, always trying to stay cloud agnostic, while lately working on **AWS** and **Google Cloud**.
+I work mostly with **Grafana**, **Prometheus**, **Loki**, **Elasticsearch** and **OpenTelemetry**, always trying to stay cloud agnostic, while lately working on **AWS** and **Google Cloud**.
 
 I have 17+ years of experience with Open Source, which allowed me to gain knowledge in many areas of the IT world.
 I've been a Red Hat Certified Engineer (RHCE) since 2010, and Linux has been the foundation of everything I do ever since.
