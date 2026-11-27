@@ -48,7 +48,6 @@ LINKS = (
 
 SOCIAL = (
     ("linkedin", "https://linkedin.com/in/luisnabais"),
-    ("mastodon", "https://mastodon.social/@luisnabais"),
     ("x-twitter", "https://x.com/luis_nabais"),
     ("github",   "https://github.com/luisnabais"),
     ("gitlab",   "https://gitlab.com/luisnabais"),
