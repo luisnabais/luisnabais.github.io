@@ -4,9 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        /* Apply the saved theme before the page renders, to avoid a flash */
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
     <title>Blog - Luís Nabais</title>
     <meta name="description" content="DevOps engineer, Linux specialist and trainer. Passionate about Open Source, running, bodyweight fitness and travelling.">
-    <meta name="fediverse:creator" content="@luisnabais@mastodon.social">
     <link rel="alternate" type="application/atom+xml" href="https://nabais.eu/feeds/all.atom.xml" title="Luís Nabais">
     <link rel="stylesheet" href="https://nabais.eu/theme/css/style.css">
     <!-- Font Awesome: core + brand icons only (no solid/regular sets needed) -->
@@ -15,121 +22,103 @@
 </head>
 
 <body>
-    <div class="container">
+    <div class="layout">
         <aside class="sidebar">
-<div class="sidebar-content">
-    <a href="https://nabais.eu/">
-    <img src="https://nabais.eu/images/profile.png" alt="Luís Nabais" title="Luís Nabais">
+<div class="sidebar-inner">
+    <a href="https://nabais.eu/" class="avatar-link">
+        <img class="avatar" src="https://nabais.eu/images/profile.png" alt="Luís Nabais" width="128" height="128">
     </a>
 
-    <h1>
-    <a href="https://nabais.eu/">Luís Nabais</a>
-    </h1>
+    <h1 class="site-title"><a href="https://nabais.eu/">Luís Nabais</a></h1>
 
-    <p> 🇵🇹 DevOps engineer, Linux specialist and trainer.<br />Passionate about Open Source, running, bodyweight fitness and travelling.</p>
+    <p class="site-subtitle"> 🇵🇹 DevOps engineer, Linux specialist and trainer.<br />Passionate about Open Source, running, bodyweight fitness and travelling.</p>
 
-    <nav>
-    <ul class="list">            
-        <li>
-            <a href="/" >Home</a>
-        </li>
-        <li>
-            <a href="/blog" >Blog</a>
-        </li>
-    </ul>
+    <nav class="site-nav" aria-label="Main">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/blog">Blog</a></li>
+        </ul>
     </nav>
 
     <ul class="social">
-    <li>
-        <a class="sc-linkedin"
-            rel="me noopener"
-            href="https://linkedin.com/in/luisnabais"
-            target="_blank"
-            aria-label="linkedin">
-        <i class="fa-brands fa-linkedin"></i>
-        </a>
-    </li>
-    <li>
-        <a class="sc-mastodon"
-            rel="me noopener"
-            href="https://mastodon.social/@luisnabais"
-            target="_blank"
-            aria-label="mastodon">
-        <i class="fa-brands fa-mastodon"></i>
-        </a>
-    </li>
-    <li>
-        <a class="sc-x-twitter"
-            rel="me noopener"
-            href="https://x.com/luis_nabais"
-            target="_blank"
-            aria-label="x-twitter">
-        <i class="fa-brands fa-x-twitter"></i>
-        </a>
-    </li>
-    <li>
-        <a class="sc-github"
-            rel="me noopener"
-            href="https://github.com/luisnabais"
-            target="_blank"
-            aria-label="github">
-        <i class="fa-brands fa-github"></i>
-        </a>
-    </li>
-    <li>
-        <a class="sc-gitlab"
-            rel="me noopener"
-            href="https://gitlab.com/luisnabais"
-            target="_blank"
-            aria-label="gitlab">
-        <i class="fa-brands fa-gitlab"></i>
-        </a>
-    </li>
-    <li>
-        <a class="sc-codeberg"
-            rel="me noopener"
-            href="https://codeberg.org/luisnabais"
-            target="_blank"
-            aria-label="codeberg">
-        <i class="fa-brands fa-codeberg"></i>
-        </a>
-    </li>
-    <li>
-        <a class="sc-tesla"
-            rel="sponsored noopener"
-            href="https://ts.la/lus825169"
-            target="_blank"
-            title="Tesla referral"
-            aria-label="Tesla referral">
-        <i class="fa-brands fa-tesla"></i>
-        </a>
-    </li>
+        <li>
+            <a href="https://linkedin.com/in/luisnabais" rel="me noopener" target="_blank" title="Linkedin" aria-label="Linkedin">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://x.com/luis_nabais" rel="me noopener" target="_blank" title="X-twitter" aria-label="X-twitter">
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://github.com/luisnabais" rel="me noopener" target="_blank" title="Github" aria-label="Github">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://gitlab.com/luisnabais" rel="me noopener" target="_blank" title="Gitlab" aria-label="Gitlab">
+                <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://codeberg.org/luisnabais" rel="me noopener" target="_blank" title="Codeberg" aria-label="Codeberg">
+                <i class="fa-brands fa-codeberg" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://ts.la/lus825169" rel="sponsored noopener" target="_blank" title="Tesla referral" aria-label="Tesla referral">
+                <i class="fa-brands fa-tesla" aria-hidden="true"></i>
+            </a>
+        </li>
     </ul>
+
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+    </button>
 </div>        </aside>
-        <div class="main-content">
-            <main>
-<section class="blog-index">
-    <h1 id="site-title">Blog</h1>
-    <article class="blog-entry">
-        <h2 class="entry-title"><a href="https://nabais.eu/blog/first-article.html">First Article</a></h2>
-        <div class="entry-meta">
-            <time class="published" datetime="2024-10-22T10:00:00+01:00">
-                Tue 22 October 2024
-            </time>
-            <span class="category">In Test Category</span>
-        </div>
-        <div class="entry-content summary">
-            <p>A brief summary of the article</p>
-        </div>
-        <a href="https://nabais.eu/blog/first-article.html" class="read-more">Read more</a>
-    </article>
-</section>
+        <div class="main">
+            <main class="content">
+<header class="page-header">
+    <h1 class="page-title">Blog</h1>
+</header>
+
+<ul class="post-list">
+    <li class="post-item">
+        <p class="meta">
+            <time datetime="2024-10-22T10:00:00+01:00">Tue 22 October 2024</time>
+<span aria-hidden="true">·</span> Test Category        </p>
+        <h2 class="post-title"><a href="https://nabais.eu/blog/first-article.html">First Article</a></h2>
+        <div class="post-summary"><p>A brief summary of the article</p></div>
+    </li>
+</ul>
             </main>
-<footer id="main-footer">
-    <p class="footer-text">If you detect any issue, please give your feedback <a target="_blank" href="https://github.com/luisnabais/luisnabais.github.io/issues">here</a>.</p>
-    <p class="footer-text">This website is licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">GNU General Public License v3</a>.</p>
+<footer class="site-footer">
+    <p>Found an issue? <a href="https://github.com/luisnabais/luisnabais.github.io/issues" target="_blank" rel="noopener">Let me know</a>.</p>
+    <p>Licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a>.</p>
 </footer>        </div>
     </div>
+    <script>
+        /* Light/dark toggle: follows the system until the visitor picks one */
+        (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-toggle');
+            if (!button) return;
+            button.addEventListener('click', function () {
+                var current = root.dataset.theme ||
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                var next = current === 'dark' ? 'light' : 'dark';
+                root.dataset.theme = next;
+                try { localStorage.setItem('theme', next); } catch (e) {}
+            });
+        })();
+    </script>
 </body>
 
 </html>
