@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block title %}Blog - {{ SITENAME|striptags }}{% endblock %}
 
 {% block content %}
 <section class="blog-index">
@@ -11,9 +12,7 @@
                 {{ article.locale_date }}
             </time>
             {% if article.category %}
-            <span class="category">
-                In <a href="{{ SITEURL }}/{{ article.category.url }}">{{ article.category }}</a>
-            </span>
+            <span class="category">In {{ article.category }}</span>
             {% endif %}
         </div>
         <div class="entry-content summary">
@@ -23,7 +22,7 @@
         {% if article.tags %}
         <div class="tags">
             {% for tag in article.tags %}
-            <a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>
+            <span class="tag">{{ tag }}</span>
             {% endfor %}
         </div>
         {% endif %}

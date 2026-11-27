@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% block html_lang %}{{ article.lang }}{% endblock %}
+{% block title %}{{ article.title|striptags }} - {{ SITENAME|striptags }}{% endblock %}
+{% block description %}{{ article.summary|striptags|trim }}{% endblock %}
 
 {% block content %}
 <article class="article-content">
@@ -8,15 +11,17 @@
             <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
         </div>
     </header>
-    
+
     <div class="article-body">
         {{ article.content }}
     </div>
 
+    {% if article.tags %}
     <div class="tags">
         {% for tag in article.tags %}
-        <a href="{{ SITEURL }}/{{ tag.url }}">{{ tag }}</a>
+        <span class="tag">{{ tag }}</span>
         {% endfor %}
     </div>
+    {% endif %}
 </article>
 {% endblock %}
