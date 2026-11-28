@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block html_lang %}{{ article.lang }}{% endblock %}
+{% set page_lang = article.lang %}
+{% set page_translations = article.translations %}
 {% block title %}{{ article.title|striptags }} - {{ SITENAME|striptags }}{% endblock %}
 {% block description %}{{ article.summary|striptags|trim }}{% endblock %}
 
@@ -7,8 +8,8 @@
 <article>
     <header class="page-header">
         <p class="meta">
-            <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
-            {% if article.category %}<span aria-hidden="true">·</span> {{ article.category }}{% endif %}
+            <time datetime="{{ article.date.isoformat() }}">{{ article.date|lang_date(cur_lang) }}</time>
+            {% if article.category %}<span aria-hidden="true">·</span> <a href="{{ SITEURL }}/{{ lang_root }}{{ article.category.url }}">{{ article.category|tr_label(cur_lang) }}</a>{% endif %}
         </p>
         <h1 class="page-title">{{ article.title }}</h1>
     </header>
@@ -20,11 +21,11 @@
     {% if article.tags %}
     <ul class="tags">
         {% for tag in article.tags %}
-        <li>{{ tag }}</li>
+        <li><a href="{{ SITEURL }}/{{ lang_root }}{{ tag.url }}">#{{ tag|tr_label(cur_lang) }}</a></li>
         {% endfor %}
     </ul>
     {% endif %}
 
-    <p class="back-link"><a href="{{ SITEURL }}/blog/">← All posts</a></p>
+    <p class="back-link"><a href="{{ SITEURL }}/{{ lang_root }}blog/">{{ 'all_posts'|tr(cur_lang) }}</a></p>
 </article>
 {% endblock %}

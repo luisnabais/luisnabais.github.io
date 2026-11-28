@@ -1,0 +1,20 @@
+{#- List of posts in the current language; falls back to the original
+    when a post has no translation (marked with its language). -#}
+<ul class="post-list">
+    {% for original in articles %}
+    {% set article = original|in_lang(cur_lang) %}
+    <li class="post-item">
+        <p class="meta">
+            <time datetime="{{ article.date.isoformat() }}">{{ article.date|lang_date(cur_lang) }}</time>
+            {% if article.category %}<span aria-hidden="true">·</span> <a href="{{ SITEURL }}/{{ lang_root }}{{ article.category.url }}">{{ article.category|tr_label(cur_lang) }}</a>{% endif %}
+            {% if article.lang != cur_lang %}<span class="lang-badge" title="{{ 'lang_name'|tr(article.lang) }}">{{ article.lang|upper }}</span>{% endif %}
+        </p>
+        <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
+        {% if article.summary %}
+        <div class="post-summary">{{ article.summary }}</div>
+        {% endif %}
+    </li>
+    {% else %}
+    <li class="meta">{{ 'no_posts'|tr(cur_lang) }}</li>
+    {% endfor %}
+</ul>

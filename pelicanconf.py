@@ -24,12 +24,22 @@ PAGE_SAVE_AS = '{slug}.html'
 ARTICLE_URL = 'blog/{slug}.html'
 ARTICLE_SAVE_AS = 'blog/{slug}.html'
 
+# Translations (same Slug, different Lang) live under /<lang>/
+PAGE_LANG_URL = '{lang}/{slug}.html'
+PAGE_LANG_SAVE_AS = '{lang}/{slug}.html'
+ARTICLE_LANG_URL = '{lang}/blog/{slug}.html'
+ARTICLE_LANG_SAVE_AS = '{lang}/blog/{slug}.html'
+
+# Category and tag listings (the PT versions are written by plugins/i18n_lists.py)
+CATEGORY_URL = 'blog/category/{slug}.html'
+CATEGORY_SAVE_AS = 'blog/category/{slug}.html'
+TAG_URL = 'blog/tag/{slug}.html'
+TAG_SAVE_AS = 'blog/tag/{slug}.html'
+
 # Disable features
 AUTHOR_SAVE_AS = ''
 AUTHORS_SAVE_AS = ''
-CATEGORY_SAVE_AS = ''
 CATEGORIES_SAVE_AS = ''
-TAG_SAVE_AS = ''
 TAGS_SAVE_AS = ''
 INDEX_SAVE_AS = ''
 
@@ -40,10 +50,62 @@ TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
-# Navigation
+# Languages
+# English is the default (served at /); every other language lives under /<lang>/.
+# A post or page is translated by creating a second file with the same Slug
+# and a different Lang. UI strings and category/tag names are translated below.
+PLUGIN_PATHS = ['plugins']
+PLUGINS = ['i18n_lists']
+SITE_LANGS = ['en', 'pt']
+
+I18N_STRINGS = {
+    'en': {
+        'lang_name': 'English',
+        'home': 'Home',
+        'blog': 'Blog',
+        'subtitle': SITESUBTITLE,
+        'description': SITEDESCRIPTION,
+        'all_posts': '← All posts',
+        'no_posts': 'No posts yet.',
+        'last_updated': 'Last updated',
+        'category': 'Category',
+        'tag': 'Tag',
+        'toggle_theme': 'Toggle light/dark theme',
+        'switch_lang': 'Language',
+        'found_issue': 'Found an issue?',
+        'let_me_know': 'Let me know',
+        'licensed': 'Licensed under the',
+    },
+    'pt': {
+        'lang_name': 'Português',
+        'home': 'Início',
+        'blog': 'Blog',
+        'subtitle': ' 🇵🇹 DevOps engineer focado em observabilidade, especialista em Linux.<br />Apaixonado por Open Source, corrida, fitness, mobilidade elétrica e viagens.',
+        'description': 'DevOps engineer focado em observabilidade, especialista em Linux. Apaixonado por Open Source, corrida, fitness, mobilidade elétrica e viagens.',
+        'all_posts': '← Todos os posts',
+        'no_posts': 'Ainda não há posts.',
+        'last_updated': 'Atualizado a',
+        'category': 'Categoria',
+        'tag': 'Tag',
+        'toggle_theme': 'Alternar tema claro/escuro',
+        'switch_lang': 'Idioma',
+        'found_issue': 'Encontraste algum problema?',
+        'let_me_know': 'Avisa-me',
+        'licensed': 'Licenciado sob a',
+    },
+}
+
+# Category and tag names as shown in each language (key = name used in posts)
+LABELS = {
+    'Electric Mobility': {'pt': 'Mobilidade Elétrica'},
+    'road-trip': {'pt': 'viagem'},
+    'charging': {'pt': 'carregamento'},
+}
+
+# Navigation: (I18N_STRINGS key, path relative to the language root)
 LINKS = (
-    ('Home', '/'),
-    ('Blog', '/blog'),
+    ('home', ''),
+    ('blog', 'blog/'),
 )
 
 SOCIAL = (

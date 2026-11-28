@@ -1,5 +1,30 @@
+{#- Language context.
+    Child templates may set, at top level:
+      page_lang          - language of the article/page being rendered
+      page_translations  - its translations (article.translations / page.translations)
+      listing_path       - for listings, the path below the language root (e.g. 'blog/')
+    Listings in other languages get `lang` from plugins/i18n_lists.py. -#}
+{%- set cur_lang = page_lang if page_lang is defined else (lang if lang is defined and lang else DEFAULT_LANG) -%}
+{%- set lang_root = '' if cur_lang == DEFAULT_LANG else cur_lang ~ '/' -%}
+{%- set alternates = {} -%}
+{%- for L in SITE_LANGS -%}
+    {%- set root = '' if L == DEFAULT_LANG else L ~ '/' -%}
+    {%- set ns = namespace(url=root, exists=false) -%}
+    {%- if L == cur_lang -%}
+        {%- set ns.exists = true -%}
+    {%- elif page_translations is defined -%}
+        {%- for t in page_translations if t.lang == L -%}
+            {%- set ns.url = t.url | replace('index.html', '') -%}
+            {%- set ns.exists = true -%}
+        {%- endfor -%}
+    {%- elif listing_path is defined -%}
+        {%- set ns.url = root ~ listing_path -%}
+        {%- set ns.exists = true -%}
+    {%- endif -%}
+    {%- set _ = alternates.update({L: {'url': ns.url, 'exists': ns.exists}}) -%}
+{%- endfor -%}
 <!DOCTYPE html>
-<html lang="{% block html_lang %}{{ DEFAULT_LANG }}{% endblock %}">
+<html lang="{{ cur_lang }}">
 
 <head>
     <meta charset="utf-8">
@@ -13,7 +38,10 @@
         } catch (e) {}
     </script>
     <title>{% block title %}{{ SITENAME|striptags }}{% endblock %}</title>
-    <meta name="description" content="{% block description %}{{ SITEDESCRIPTION|striptags }}{% endblock %}">
+    <meta name="description" content="{% block description %}{{ 'description'|tr(cur_lang)|striptags }}{% endblock %}">
+    {% for L, alt in alternates.items() if alt.exists and L != cur_lang %}
+    <link rel="alternate" hreflang="{{ L }}" href="{{ SITEURL }}/{{ alt.url }}">
+    {% endfor %}
     {% if FEED_ALL_ATOM %}
     <link rel="alternate" type="application/atom+xml" href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}" title="{{ SITENAME|striptags }}">
     {% endif %}
@@ -21,6 +49,9 @@
     <!-- Font Awesome: core + brand icons only (no solid/regular sets needed) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css" integrity="sha512-m0oLz1v7KqlXtoyxY2LmR11D1iUnjOykxdeLg2FjtwKwPW78NYG5/XETzS+KDekWZqZIRsQNhPwpQuxtOQ4+nw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    {% block head_extra %}{% endblock %}
+    <!-- Without JavaScript the theme follows the system setting; hide the toggle -->
+    <noscript><style>.theme-toggle { display: none; }</style></noscript>
 </head>
 
 <body>

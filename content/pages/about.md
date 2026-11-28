@@ -4,6 +4,7 @@ Date: 2024-10-22
 Modified: 2026-11-27
 Lang: en
 save_as: index.html
+url: index.html
 
 ### Personal life
 I love technology, knowledge sharing (I think that's where my passion for Open Source comes from, ever since I was a teenager), sports and travelling.

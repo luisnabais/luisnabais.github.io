@@ -26,6 +26,10 @@
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
+    /* Chart series (validated categorical slots 1-2) */
+    --series-1: #257de0;
+    --series-2: #f47230;
+
     --sidebar-width: 18rem;
     --content-width: 42rem;
     --radius: 6px;
@@ -50,6 +54,9 @@
         --sidebar-bg: #131518;
         --sidebar-text: #e6e9ed;
         --sidebar-muted: #9aa3ad;
+
+        --series-1: #338ced;
+        --series-2: #e76624;
     }
 }
 
@@ -68,6 +75,9 @@
     --sidebar-bg: #131518;
     --sidebar-text: #e6e9ed;
     --sidebar-muted: #9aa3ad;
+
+    --series-1: #338ced;
+    --series-2: #e76624;
 }
 
 /* --- Base ---------------------------------------------------------------- */
@@ -236,6 +246,62 @@ img {
     transform: translateY(-2px);
 }
 
+/* Language switch + light/dark toggle */
+.sidebar-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+.lang-switch {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+}
+
+.lang-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    color: var(--sidebar-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+a.lang-option:hover {
+    color: var(--sidebar-text);
+    background: var(--sidebar-hover);
+    text-decoration: none;
+}
+
+.lang-option.is-current {
+    color: var(--sidebar-text);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.flag {
+    width: 18px;
+    height: 12px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+a.lang-option .flag {
+    opacity: 0.75;
+}
+
+a.lang-option:hover .flag {
+    opacity: 1;
+}
+
 /* Light/dark toggle */
 .theme-toggle {
     display: inline-flex;
@@ -243,7 +309,6 @@ img {
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    margin-top: 1rem;
     padding: 0;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 50%;
@@ -283,6 +348,23 @@ img {
     margin: 0 0 0.35rem;
     color: var(--muted);
     font-size: 0.875rem;
+}
+
+.meta a {
+    color: inherit;
+}
+
+.meta a:hover {
+    color: var(--accent);
+}
+
+.lang-badge {
+    margin-left: 0.4rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
 }
 
 .meta.updated {
@@ -375,6 +457,176 @@ img {
     border-top: 1px solid var(--border);
 }
 
+/* Tables scroll sideways on small screens instead of overflowing */
+.prose table {
+    display: block;
+    max-width: 100%;
+    margin: 0 0 1.5rem;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.prose th,
+.prose td {
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.prose th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.prose td[align="right"],
+.prose th[align="right"] {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.prose tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Stat tiles (post headline numbers) */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.prose .stat-grid {
+    padding-left: 0;
+}
+
+.prose .stat-grid li + li {
+    margin-top: 0;
+}
+
+.stat-grid li {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.stat-label {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.45rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.stat-unit {
+    margin-left: 0.2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* Trip charts: static inline SVG rendered at build time by plugins/trip_charts.py.
+   Each chart comes in a wide and a narrow variant; a container query shows the
+   one that fits, so text stays legible without any JavaScript. */
+.trip-chart {
+    margin: 1.5rem 0 0.5rem;
+    container-type: inline-size;
+}
+
+.trip-chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.trip-chart .chart-narrow {
+    display: none;
+}
+
+@container (max-width: 480px) {
+    .trip-chart .chart-wide { display: none; }
+    .trip-chart .chart-narrow { display: block; }
+}
+
+.chart-caption {
+    margin-top: 0 !important;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    margin: 0 0 0.75rem !important;
+    padding: 0 !important;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.prose .chart-legend li + li {
+    margin-top: 0;
+}
+
+.chart-legend .swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-right: 0.4rem;
+    border-radius: 3px;
+    vertical-align: -0.05rem;
+}
+
+.chart-panel + .chart-panel {
+    margin-top: 1rem;
+}
+
+.chart-panel-title {
+    margin: 0 0 0.25rem !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.swatch.s1 { background: var(--series-1); }
+.swatch.s2 { background: var(--series-2); }
+.trip-chart .bar.s1, .trip-chart .dot.s1 { fill: var(--series-1); }
+.trip-chart .bar.s2, .trip-chart .dot.s2 { fill: var(--series-2); }
+.trip-chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.trip-chart .line.s1 { stroke: var(--series-1); }
+.trip-chart .line.s2 { stroke: var(--series-2); }
+.trip-chart .area.s1 { fill: var(--series-1); opacity: 0.1; }
+.trip-chart .area.s2 { fill: var(--series-2); opacity: 0.1; }
+.trip-chart .dot { stroke: var(--bg); stroke-width: 2; }
+
+.trip-chart .grid-line { stroke: var(--border); stroke-width: 1; }
+.trip-chart .axis-line { stroke: var(--muted); stroke-width: 1; opacity: 0.6; }
+.trip-chart .ref-line { stroke: var(--text); stroke-width: 1; opacity: 0.55; }
+
+.trip-chart text { font-family: var(--font-sans); }
+.trip-chart .axis-text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.trip-chart .row-text { fill: var(--text); font-size: 13px; }
+.trip-chart .group-text { fill: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; }
+.trip-chart .value-text { fill: var(--text); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trip-chart .ref-text, .trip-chart .mark-text { fill: var(--muted); font-size: 11px; }
+
+/* Hover (CSS only): dim the other bars; details come from native SVG <title> tooltips */
+.trip-chart .hit { fill: transparent; }
+.trip-chart .bar { transition: opacity 0.15s ease; }
+.trip-chart svg:has(.row:hover) .row:not(:hover) .bar { opacity: 0.35; }
+.trip-chart .mark:hover .dot { r: 6; }
+
 /* --- Blog index ---------------------------------------------------------- */
 .post-list {
     margin: 0;
@@ -425,12 +677,24 @@ img {
     list-style: none;
 }
 
-.tags li {
+.tags-top {
+    margin-top: 1rem;
+}
+
+.tags li a {
+    display: block;
     padding: 0.15rem 0.65rem;
     border: 1px solid var(--border);
     border-radius: 999px;
     color: var(--muted);
     font-size: 0.8rem;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.tags li a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    text-decoration: none;
 }
 
 .back-link {

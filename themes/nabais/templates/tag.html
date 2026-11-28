@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% set listing_path = tag.url %}
+{% block title %}#{{ tag|tr_label(cur_lang) }} - {{ SITENAME|striptags }}{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <p class="meta">{{ 'tag'|tr(cur_lang) }}</p>
+    <h1 class="page-title">#{{ tag|tr_label(cur_lang) }}</h1>
+</header>
+
+{% include "partial/post_list.html" %}
+
+<p class="back-link"><a href="{{ SITEURL }}/{{ lang_root }}blog/">{{ 'all_posts'|tr(cur_lang) }}</a></p>
+{% endblock %}

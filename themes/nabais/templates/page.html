@@ -1,5 +1,6 @@
 {% extends "base.html" %}
-{% block html_lang %}{{ page.lang }}{% endblock %}
+{% set page_lang = page.lang %}
+{% set page_translations = page.translations %}
 {% block title %}{% if page.title != SITENAME %}{{ page.title|striptags }} - {% endif %}{{ SITENAME|striptags }}{% endblock %}
 
 {% block content %}
@@ -13,7 +14,7 @@
     </div>
 
     {% if page.modified %}
-    <p class="meta updated">Last updated <time datetime="{{ page.modified.isoformat() }}">{{ page.locale_modified }}</time></p>
+    <p class="meta updated">{{ 'last_updated'|tr(cur_lang) }} <time datetime="{{ page.modified.isoformat() }}">{{ page.modified|lang_date(cur_lang) }}</time></p>
     {% endif %}
 </article>
 {% endblock %}

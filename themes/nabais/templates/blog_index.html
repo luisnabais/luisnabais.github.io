@@ -1,25 +1,18 @@
 {% extends "base.html" %}
+{% set listing_path = 'blog/' %}
 {% block title %}Blog - {{ SITENAME|striptags }}{% endblock %}
 
 {% block content %}
 <header class="page-header">
-    <h1 class="page-title">Blog</h1>
+    <h1 class="page-title">{{ 'blog'|tr(cur_lang) }}</h1>
+    {% if categories|length > 0 %}
+    <ul class="tags tags-top">
+        {% for cat, _ in categories %}
+        <li><a href="{{ SITEURL }}/{{ lang_root }}{{ cat.url }}">{{ cat|tr_label(cur_lang) }}</a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
 </header>
 
-<ul class="post-list">
-    {% for article in articles %}
-    <li class="post-item">
-        <p class="meta">
-            <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
-            {% if article.category %}<span aria-hidden="true">·</span> {{ article.category }}{% endif %}
-        </p>
-        <h2 class="post-title"><a href="{{ SITEURL }}/{{ article.url }}">{{ article.title }}</a></h2>
-        {% if article.summary %}
-        <div class="post-summary">{{ article.summary }}</div>
-        {% endif %}
-    </li>
-    {% else %}
-    <li class="meta">No posts yet.</li>
-    {% endfor %}
-</ul>
+{% include "partial/post_list.html" %}
 {% endblock %}
