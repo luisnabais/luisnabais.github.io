@@ -1,0 +1,413 @@
+{
+ "title": {
+  "en": "Lisbon area to Benidorm",
+  "pt": "Zona de Lisboa a Benidorm"
+ },
+ "directions": [
+  {
+   "id": "out",
+   "name": {
+    "en": "Outbound",
+    "pt": "Ida"
+   },
+   "legs": [
+    {
+     "from": {
+      "en": "Lisbon area",
+      "pt": "Zona de Lisboa"
+     },
+     "to": {
+      "en": "Mérida",
+      "pt": "Mérida"
+     },
+     "km": 291.2,
+     "minutes": 158,
+     "kmh": 110.6,
+     "kwh": 45.02,
+     "kwh100": 15.5,
+     "temp": 23.7,
+     "soc_start": 87,
+     "soc_end": 32,
+     "note": null
+    },
+    {
+     "from": {
+      "en": "Mérida",
+      "pt": "Mérida"
+     },
+     "to": {
+      "en": "Manzanares",
+      "pt": "Manzanares"
+     },
+     "km": 327.8,
+     "minutes": 233,
+     "kmh": 84.4,
+     "kwh": 46.4,
+     "kwh100": 14.2,
+     "temp": 21.3,
+     "soc_start": 80,
+     "soc_end": 23,
+     "note": {
+      "en": "includes an overnight stop",
+      "pt": "inclui uma pernoita"
+     }
+    },
+    {
+     "from": {
+      "en": "Manzanares",
+      "pt": "Manzanares"
+     },
+     "to": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     },
+     "km": 204.4,
+     "minutes": 125,
+     "kmh": 98.1,
+     "kwh": 34.4,
+     "kwh100": 16.8,
+     "temp": 25.2,
+     "soc_start": 68,
+     "soc_end": 26,
+     "note": {
+      "en": "includes a short supermarket stop",
+      "pt": "inclui uma paragem curta num supermercado"
+     }
+    },
+    {
+     "from": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     },
+     "to": {
+      "en": "Benidorm",
+      "pt": "Benidorm"
+     },
+     "km": 172.5,
+     "minutes": 101,
+     "kmh": 102.5,
+     "kwh": 22.86,
+     "kwh100": 13.3,
+     "temp": 25.9,
+     "soc_start": 84,
+     "soc_end": 56,
+     "note": null
+    }
+   ],
+   "charges": [
+    {
+     "name": "Mérida",
+     "km": 291.2,
+     "minutes": 26,
+     "kwh": 39.04,
+     "cost": 11.34,
+     "eur_kwh": 0.29,
+     "soc_start": 32,
+     "soc_end": 80
+    },
+    {
+     "name": "Manzanares",
+     "km": 619.0,
+     "minutes": 19,
+     "kwh": 35.26,
+     "cost": 11.75,
+     "eur_kwh": 0.333,
+     "soc_start": 25,
+     "soc_end": 69
+    },
+    {
+     "name": "Villar de Chinchilla",
+     "km": 823.4,
+     "minutes": 32,
+     "kwh": 47.18,
+     "cost": 15.8,
+     "eur_kwh": 0.335,
+     "soc_start": 26,
+     "soc_end": 84
+    }
+   ],
+   "soc": [
+    [
+     0.0,
+     87
+    ],
+    [
+     291.2,
+     32
+    ],
+    [
+     291.2,
+     80
+    ],
+    [
+     291.2,
+     80
+    ],
+    [
+     619.0,
+     23
+    ],
+    [
+     619.0,
+     69
+    ],
+    [
+     619.0,
+     68
+    ],
+    [
+     823.4,
+     26
+    ],
+    [
+     823.4,
+     84
+    ],
+    [
+     823.4,
+     84
+    ],
+    [
+     995.9,
+     56
+    ]
+   ],
+   "summary": {
+    "km": 995.9,
+    "drive_minutes": 617,
+    "charge_minutes": 77,
+    "kwh": 148.7,
+    "kwh100": 14.9,
+    "charged_kwh": 121.5,
+    "cost": 38.89
+   }
+  },
+  {
+   "id": "ret",
+   "name": {
+    "en": "Return",
+    "pt": "Regresso"
+   },
+   "legs": [
+    {
+     "from": {
+      "en": "Benidorm",
+      "pt": "Benidorm"
+     },
+     "to": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     },
+     "km": 172.7,
+     "minutes": 103,
+     "kmh": 100.6,
+     "kwh": 31.6,
+     "kwh100": 18.3,
+     "temp": 27.3,
+     "soc_start": 54,
+     "soc_end": 15,
+     "note": null
+    },
+    {
+     "from": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     },
+     "to": {
+      "en": "Ocaña",
+      "pt": "Ocaña"
+     },
+     "km": 255.6,
+     "minutes": 135,
+     "kmh": 113.6,
+     "kwh": 37,
+     "kwh100": 14.5,
+     "temp": 31.3,
+     "soc_start": 74,
+     "soc_end": 29,
+     "note": null
+    },
+    {
+     "from": {
+      "en": "Ocaña",
+      "pt": "Ocaña"
+     },
+     "to": {
+      "en": "Oropesa",
+      "pt": "Oropesa"
+     },
+     "km": 183.4,
+     "minutes": 115,
+     "kmh": 95.7,
+     "kwh": 26.12,
+     "kwh100": 14.2,
+     "temp": 36.0,
+     "soc_start": 80,
+     "soc_end": 48,
+     "note": {
+      "en": "includes a short break",
+      "pt": "inclui uma pausa curta"
+     }
+    },
+    {
+     "from": {
+      "en": "Oropesa",
+      "pt": "Oropesa"
+     },
+     "to": {
+      "en": "Castelo Branco",
+      "pt": "Castelo Branco"
+     },
+     "km": 235.6,
+     "minutes": 164,
+     "kmh": 86.2,
+     "kwh": 35.44,
+     "kwh100": 15.0,
+     "temp": 35.9,
+     "soc_start": 77,
+     "soc_end": 34,
+     "note": null
+    },
+    {
+     "from": {
+      "en": "Castelo Branco",
+      "pt": "Castelo Branco"
+     },
+     "to": {
+      "en": "Lisbon area",
+      "pt": "Zona de Lisboa"
+     },
+     "km": 189.8,
+     "minutes": 107,
+     "kmh": 106.4,
+     "kwh": 29.26,
+     "kwh100": 15.4,
+     "temp": 22.6,
+     "soc_start": 96,
+     "soc_end": 60,
+     "note": null
+    }
+   ],
+   "charges": [
+    {
+     "name": "Villar de Chinchilla",
+     "km": 172.7,
+     "minutes": 26,
+     "kwh": 48.14,
+     "cost": 17.5,
+     "eur_kwh": 0.364,
+     "soc_start": 15,
+     "soc_end": 74
+    },
+    {
+     "name": "Ocaña",
+     "km": 428.3,
+     "minutes": 27,
+     "kwh": 41.74,
+     "cost": 15.03,
+     "eur_kwh": 0.36,
+     "soc_start": 29,
+     "soc_end": 80
+    },
+    {
+     "name": "Oropesa",
+     "km": 611.7,
+     "minutes": 16,
+     "kwh": 24.12,
+     "cost": 8.58,
+     "eur_kwh": 0.356,
+     "soc_start": 48,
+     "soc_end": 77
+    },
+    {
+     "name": "Castelo Branco",
+     "km": 847.3,
+     "minutes": 48,
+     "kwh": 50.96,
+     "cost": 22.04,
+     "eur_kwh": 0.432,
+     "soc_start": 34,
+     "soc_end": 96
+    }
+   ],
+   "soc": [
+    [
+     0.0,
+     54
+    ],
+    [
+     172.7,
+     15
+    ],
+    [
+     172.7,
+     74
+    ],
+    [
+     172.7,
+     74
+    ],
+    [
+     428.3,
+     29
+    ],
+    [
+     428.3,
+     80
+    ],
+    [
+     428.3,
+     80
+    ],
+    [
+     611.7,
+     48
+    ],
+    [
+     611.7,
+     77
+    ],
+    [
+     611.7,
+     77
+    ],
+    [
+     847.3,
+     34
+    ],
+    [
+     847.3,
+     96
+    ],
+    [
+     847.3,
+     96
+    ],
+    [
+     1037.1,
+     60
+    ]
+   ],
+   "summary": {
+    "km": 1037.1,
+    "drive_minutes": 624,
+    "charge_minutes": 117,
+    "kwh": 159.4,
+    "kwh100": 15.4,
+    "charged_kwh": 165.0,
+    "cost": 63.15
+   }
+  }
+ ],
+ "summary": {
+  "km": 2033.0,
+  "kwh": 308.1,
+  "kwh100": 15.2,
+  "charges": 7,
+  "charge_minutes": 194,
+  "charged_kwh": 286.4,
+  "cost": 102.04,
+  "eur_kwh": 0.356,
+  "eur_100km": 5.02
+ }
+}
