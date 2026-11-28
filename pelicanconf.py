@@ -55,7 +55,8 @@ AUTHOR_FEED_RSS = None
 # A post or page is translated by creating a second file with the same Slug
 # and a different Lang. UI strings and category/tag names are translated below.
 PLUGIN_PATHS = ['plugins']
-PLUGINS = ['i18n_lists']
+PLUGINS = ['i18n_lists', 'trip_charts']
+TRIP_DATA_PATH = 'data/trips'  # used by plugins/trip_charts.py
 SITE_LANGS = ['en', 'pt']
 
 I18N_STRINGS = {

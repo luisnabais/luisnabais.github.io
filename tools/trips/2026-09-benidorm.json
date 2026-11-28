@@ -1,0 +1,219 @@
+{
+ "_comment": "drives/charges are 1-based positions in the export (chronological), not TeslaMate IDs. See tools/trip_report.py.",
+ "title": {
+  "en": "Lisbon area to Benidorm",
+  "pt": "Zona de Lisboa a Benidorm"
+ },
+ "directions": [
+  {
+   "id": "out",
+   "name": {
+    "en": "Outbound",
+    "pt": "Ida"
+   },
+   "sequence": [
+    {
+     "type": "leg",
+     "drives": [
+      8
+     ],
+     "from": {
+      "en": "Lisbon area",
+      "pt": "Zona de Lisboa"
+     },
+     "to": {
+      "en": "Mérida",
+      "pt": "Mérida"
+     }
+    },
+    {
+     "type": "charge",
+     "charges": [
+      2
+     ],
+     "name": "Mérida"
+    },
+    {
+     "type": "leg",
+     "drives": [
+      9,
+      10
+     ],
+     "from": {
+      "en": "Mérida",
+      "pt": "Mérida"
+     },
+     "to": {
+      "en": "Manzanares",
+      "pt": "Manzanares"
+     },
+     "note": {
+      "en": "includes an overnight stop",
+      "pt": "inclui uma pernoita"
+     }
+    },
+    {
+     "type": "charge",
+     "charges": [
+      3
+     ],
+     "name": "Manzanares"
+    },
+    {
+     "type": "leg",
+     "drives": [
+      11,
+      12
+     ],
+     "from": {
+      "en": "Manzanares",
+      "pt": "Manzanares"
+     },
+     "to": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     },
+     "note": {
+      "en": "includes a short supermarket stop",
+      "pt": "inclui uma paragem curta num supermercado"
+     }
+    },
+    {
+     "type": "charge",
+     "charges": [
+      4,
+      5
+     ],
+     "name": "Villar de Chinchilla"
+    },
+    {
+     "type": "leg",
+     "drives": [
+      13
+     ],
+     "from": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     },
+     "to": {
+      "en": "Benidorm",
+      "pt": "Benidorm"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ret",
+   "name": {
+    "en": "Return",
+    "pt": "Regresso"
+   },
+   "sequence": [
+    {
+     "type": "leg",
+     "drives": [
+      16
+     ],
+     "from": {
+      "en": "Benidorm",
+      "pt": "Benidorm"
+     },
+     "to": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     }
+    },
+    {
+     "type": "charge",
+     "charges": [
+      6
+     ],
+     "name": "Villar de Chinchilla"
+    },
+    {
+     "type": "leg",
+     "drives": [
+      17
+     ],
+     "from": {
+      "en": "Villar de Chinchilla",
+      "pt": "Villar de Chinchilla"
+     },
+     "to": {
+      "en": "Ocaña",
+      "pt": "Ocaña"
+     }
+    },
+    {
+     "type": "charge",
+     "charges": [
+      7
+     ],
+     "name": "Ocaña"
+    },
+    {
+     "type": "leg",
+     "drives": [
+      18,
+      19
+     ],
+     "from": {
+      "en": "Ocaña",
+      "pt": "Ocaña"
+     },
+     "to": {
+      "en": "Oropesa",
+      "pt": "Oropesa"
+     },
+     "note": {
+      "en": "includes a short break",
+      "pt": "inclui uma pausa curta"
+     }
+    },
+    {
+     "type": "charge",
+     "charges": [
+      8
+     ],
+     "name": "Oropesa"
+    },
+    {
+     "type": "leg",
+     "drives": [
+      20
+     ],
+     "from": {
+      "en": "Oropesa",
+      "pt": "Oropesa"
+     },
+     "to": {
+      "en": "Castelo Branco",
+      "pt": "Castelo Branco"
+     }
+    },
+    {
+     "type": "charge",
+     "charges": [
+      9
+     ],
+     "name": "Castelo Branco"
+    },
+    {
+     "type": "leg",
+     "drives": [
+      21,
+      22
+     ],
+     "from": {
+      "en": "Castelo Branco",
+      "pt": "Castelo Branco"
+     },
+     "to": {
+      "en": "Lisbon area",
+      "pt": "Zona de Lisboa"
+     }
+    }
+   ]
+  }
+ ]
+}
