@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        /* Apply the saved theme before the page renders, to avoid a flash */
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <title>Lisbon to Benidorm and back in a Model 3: a road trip in numbers - Luís Nabais</title>
+    <meta name="description" content="Just over 2,000 km across Portugal and Spain in a Tesla Model 3 Long Range RWD, with every leg and every Supercharger stop measured by TeslaMate: consumption, charging times and what it all cost.">
+    <link rel="alternate" hreflang="pt" href="https://nabais.eu/pt/blog/lisbon-benidorm-model-3-road-trip.html">
+    <link rel="alternate" type="application/atom+xml" href="https://nabais.eu/feeds/all.atom.xml" title="Luís Nabais">
+    <link rel="stylesheet" href="https://nabais.eu/theme/css/style.css">
+    <!-- Font Awesome: core + brand icons only (no solid/regular sets needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css" integrity="sha512-m0oLz1v7KqlXtoyxY2LmR11D1iUnjOykxdeLg2FjtwKwPW78NYG5/XETzS+KDekWZqZIRsQNhPwpQuxtOQ4+nw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Without JavaScript the theme follows the system setting; hide the toggle -->
+    <noscript><style>.theme-toggle { display: none; }</style></noscript>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+<div class="sidebar-inner">
+    <a href="https://nabais.eu/" class="avatar-link">
+        <img class="avatar" src="https://nabais.eu/images/profile.png" alt="Luís Nabais" width="128" height="128">
+    </a>
+
+    <h1 class="site-title"><a href="https://nabais.eu/">Luís Nabais</a></h1>
+
+    <p class="site-subtitle"> 🇵🇹 DevOps engineer focused on observability, Linux specialist.<br />Passionate about Open Source, running, fitness, electric mobility and travelling.</p>
+
+    <nav class="site-nav" aria-label="Main">
+        <ul>
+            <li><a href="https://nabais.eu/">Home</a></li>
+            <li><a href="https://nabais.eu/blog/">Blog</a></li>
+        </ul>
+    </nav>
+
+    <ul class="social">
+        <li>
+            <a href="https://linkedin.com/in/luisnabais" rel="me noopener" target="_blank" title="Linkedin" aria-label="Linkedin">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://x.com/luis_nabais" rel="me noopener" target="_blank" title="X-twitter" aria-label="X-twitter">
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://github.com/luisnabais" rel="me noopener" target="_blank" title="Github" aria-label="Github">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://gitlab.com/luisnabais" rel="me noopener" target="_blank" title="Gitlab" aria-label="Gitlab">
+                <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://codeberg.org/luisnabais" rel="me noopener" target="_blank" title="Codeberg" aria-label="Codeberg">
+                <i class="fa-brands fa-codeberg" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://ts.la/lus825169" rel="sponsored noopener" target="_blank" title="Tesla referral" aria-label="Tesla referral">
+                <i class="fa-brands fa-tesla" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-controls">
+        <nav class="lang-switch" aria-label="Language">
+            <a class="lang-option" href="https://nabais.eu/pt/blog/lisbon-benidorm-model-3-road-trip.html" hreflang="pt" lang="pt" title="Português"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="#ffe900"/><path d="M9.6 7.6h4.8v3.6a2.4 2.4 0 0 1-4.8 0z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg><span>PT</span></a>
+            <span class="lang-option is-current" aria-current="true" title="English"><svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="flag-uk-clip"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path d="M-5 0h70v40H-5z" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" clip-path="url(#flag-uk-clip)" stroke="#c8102e" stroke-width="5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg><span>EN</span></span>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+        </button>
+    </div>
+</div>        </aside>
+        <div class="main">
+            <main class="content">
+<article>
+    <header class="page-header">
+        <p class="meta">
+            <time datetime="2026-11-27T10:00:00+00:00">27 November 2026</time>
+<span aria-hidden="true">·</span> <a href="https://nabais.eu/blog/category/electric-mobility.html">Electric Mobility</a>        </p>
+        <h1 class="page-title">Lisbon to Benidorm and back in a Model 3: a road trip in numbers</h1>
+    </header>
+
+    <div class="prose">
+        <p>At the end of September I drove from the Lisbon area to Benidorm and back in my Tesla Model 3 Long Range RWD (2026). Range anxiety is still the first question people ask about electric cars on long trips, so instead of telling you "it went fine", here's the data.</p>
+<p>Everything below comes from <a href="https://github.com/teslamate-org/teslamate">TeslaMate</a>, the self-hosted data logger I run in my homelab, which records every drive and every charging session straight from the car.</p>
+<blockquote>
+<p><strong>About the data:</strong> to keep things private, exact dates, addresses and local driving (around home and around Benidorm) are left out. Distances start and end in the Lisbon area. Consumption is TeslaMate's estimate, based on the drop in rated range; charging energy and costs are per session, as recorded.</p>
+</blockquote>
+<h2>The trip at a glance</h2>
+<ul class="stat-grid">
+    <li><span class="stat-label">Distance</span><span class="stat-value">2,033<span class="stat-unit">km</span></span></li>
+    <li><span class="stat-label">Average consumption</span><span class="stat-value">15.2<span class="stat-unit">kWh/100 km</span></span></li>
+    <li><span class="stat-label">Charging cost</span><span class="stat-value">€102<span class="stat-unit">(€5.02/100 km)</span></span></li>
+    <li><span class="stat-label">Supercharger stops</span><span class="stat-value">7<span class="stat-unit">3h14 in total</span></span></li>
+</ul>
+
+<ul>
+<li><strong>Outbound:</strong> 996 km over two days, with an overnight stop between Mérida and Manzanares. 10h17 of driving and 77 minutes of charging.</li>
+<li><strong>Return:</strong> 1,037 km in a single day, about 12h40 from Benidorm to the Lisbon area. 10h24 of driving and 1h57 of charging.</li>
+<li><strong>Energy:</strong> 286 kWh added at Superchargers, at an average of <strong>€0.356/kWh</strong>.</li>
+<li><strong>Load:</strong> four people on board and both trunks, front and rear, packed to the brim.</li>
+<li><strong>Driving:</strong> always at the speed limit, 120 km/h on motorways wherever possible. I never slowed down to save battery.</li>
+<li><strong>Temperatures:</strong> 21 to 36 °C outside, with the air conditioning on and set to 22 °C for the entire trip.</li>
+</ul>
+<h2>Consumption, leg by leg</h2>
+<figure class="trip-chart"><ul class="chart-legend"><li><span class="swatch s1"></span>Outbound</li><li><span class="swatch s2"></span>Return</li></ul><div class="chart-wide"><svg viewBox="0 0 640 492" role="img" aria-label="Consumption per leg, in kWh per 100 km"><line x1="0.0" x2="0.0" y1="20" y2="470" class="axis-line"/><text x="0.0" y="486.0" class="axis-text" text-anchor="start">0</text><line x1="148.0" x2="148.0" y1="20" y2="470" class="grid-line"/><text x="148.0" y="486.0" class="axis-text" text-anchor="middle">5</text><line x1="296.0" x2="296.0" y1="20" y2="470" class="grid-line"/><text x="296.0" y="486.0" class="axis-text" text-anchor="middle">10</text><line x1="444.0" x2="444.0" y1="20" y2="470" class="grid-line"/><text x="444.0" y="486.0" class="axis-text" text-anchor="middle">15</text><line x1="592.0" x2="592.0" y1="20" y2="470" class="grid-line"/><text x="592.0" y="486.0" class="axis-text" text-anchor="middle">20</text><g class="row"><title>Lisbon area → Mérida
+kWh/100 km: 15.5
+km: 291.2
+Driving time: 2h38
+Avg. speed: 111 km/h
+Avg. temp.: 24 °C
+Energy used: 45.0 kWh</title><text x="0.0" y="18.0" class="group-text" text-anchor="start">OUTBOUND</text><text x="0.0" y="40.0" class="row-text" text-anchor="start">Lisbon area → Mérida</text><path d="M0.0,48.0h454.8a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-454.8z" class="bar s1"/><text x="464.8" y="59.0" class="value-text" text-anchor="start">15.5</text><rect x="0" y="26" width="640" height="46" class="hit"/></g><g class="row"><title>Mérida → Manzanares
+kWh/100 km: 14.2
+km: 327.8
+Driving time: 3h53
+Avg. speed: 84 km/h
+Avg. temp.: 21 °C
+Energy used: 46.4 kWh
+Note: includes an overnight stop</title><text x="0.0" y="86.0" class="row-text" text-anchor="start">Mérida → Manzanares</text><path d="M0.0,94.0h416.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-416.3z" class="bar s1"/><text x="426.3" y="105.0" class="value-text" text-anchor="start">14.2</text><rect x="0" y="72" width="640" height="46" class="hit"/></g><g class="row"><title>Manzanares → Villar de Chinchilla
+kWh/100 km: 16.8
+km: 204.4
+Driving time: 2h05
+Avg. speed: 98 km/h
+Avg. temp.: 25 °C
+Energy used: 34.4 kWh
+Note: includes a short supermarket stop</title><text x="0.0" y="132.0" class="row-text" text-anchor="start">Manzanares → Villar de Chinchilla</text><path d="M0.0,140.0h493.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-493.3z" class="bar s1"/><text x="503.3" y="151.0" class="value-text" text-anchor="start">16.8</text><rect x="0" y="118" width="640" height="46" class="hit"/></g><g class="row"><title>Villar de Chinchilla → Benidorm
+kWh/100 km: 13.3
+km: 172.5
+Driving time: 1h41
+Avg. speed: 102 km/h
+Avg. temp.: 26 °C
+Energy used: 22.9 kWh</title><text x="0.0" y="178.0" class="row-text" text-anchor="start">Villar de Chinchilla → Benidorm</text><path d="M0.0,186.0h389.7a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-389.7z" class="bar s1"/><text x="399.7" y="197.0" class="value-text" text-anchor="start">13.3</text><rect x="0" y="164" width="640" height="46" class="hit"/></g><g class="row"><title>Benidorm → Villar de Chinchilla
+kWh/100 km: 18.3
+km: 172.7
+Driving time: 1h43
+Avg. speed: 101 km/h
+Avg. temp.: 27 °C
+Energy used: 31.6 kWh</title><text x="0.0" y="232.0" class="group-text" text-anchor="start">RETURN</text><text x="0.0" y="254.0" class="row-text" text-anchor="start">Benidorm → Villar de Chinchilla</text><path d="M0.0,262.0h537.7a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-537.7z" class="bar s2"/><text x="547.7" y="273.0" class="value-text" text-anchor="start">18.3</text><rect x="0" y="240" width="640" height="46" class="hit"/></g><g class="row"><title>Villar de Chinchilla → Ocaña
+kWh/100 km: 14.5
+km: 255.6
+Driving time: 2h15
+Avg. speed: 114 km/h
+Avg. temp.: 31 °C
+Energy used: 37.0 kWh</title><text x="0.0" y="300.0" class="row-text" text-anchor="start">Villar de Chinchilla → Ocaña</text><path d="M0.0,308.0h425.2a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-425.2z" class="bar s2"/><text x="435.2" y="319.0" class="value-text" text-anchor="start">14.5</text><rect x="0" y="286" width="640" height="46" class="hit"/></g><g class="row"><title>Ocaña → Oropesa
+kWh/100 km: 14.2
+km: 183.4
+Driving time: 1h55
+Avg. speed: 96 km/h
+Avg. temp.: 36 °C
+Energy used: 26.1 kWh
+Note: includes a short break</title><text x="0.0" y="346.0" class="row-text" text-anchor="start">Ocaña → Oropesa</text><path d="M0.0,354.0h416.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-416.3z" class="bar s2"/><text x="426.3" y="365.0" class="value-text" text-anchor="start">14.2</text><rect x="0" y="332" width="640" height="46" class="hit"/></g><g class="row"><title>Oropesa → Castelo Branco
+kWh/100 km: 15.0
+km: 235.6
+Driving time: 2h44
+Avg. speed: 86 km/h
+Avg. temp.: 36 °C
+Energy used: 35.4 kWh</title><text x="0.0" y="392.0" class="row-text" text-anchor="start">Oropesa → Castelo Branco</text><path d="M0.0,400.0h440.0a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-440.0z" class="bar s2"/><text x="450.0" y="411.0" class="value-text" text-anchor="start">15.0</text><rect x="0" y="378" width="640" height="46" class="hit"/></g><g class="row"><title>Castelo Branco → Lisbon area
+kWh/100 km: 15.4
+km: 189.8
+Driving time: 1h47
+Avg. speed: 106 km/h
+Avg. temp.: 23 °C
+Energy used: 29.3 kWh</title><text x="0.0" y="438.0" class="row-text" text-anchor="start">Castelo Branco → Lisbon area</text><path d="M0.0,446.0h451.8a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-451.8z" class="bar s2"/><text x="461.8" y="457.0" class="value-text" text-anchor="start">15.4</text><rect x="0" y="424" width="640" height="46" class="hit"/></g><line x1="449.9" x2="449.9" y1="20" y2="470" class="ref-line"/><text x="449.9" y="12.0" class="ref-text" text-anchor="end">Trip average 15.2</text></svg></div><div class="chart-narrow"><svg viewBox="0 0 340 492" role="img" aria-label="Consumption per leg, in kWh per 100 km"><line x1="0.0" x2="0.0" y1="20" y2="470" class="axis-line"/><text x="0.0" y="486.0" class="axis-text" text-anchor="start">0</text><line x1="73.0" x2="73.0" y1="20" y2="470" class="grid-line"/><text x="73.0" y="486.0" class="axis-text" text-anchor="middle">5</text><line x1="146.0" x2="146.0" y1="20" y2="470" class="grid-line"/><text x="146.0" y="486.0" class="axis-text" text-anchor="middle">10</text><line x1="219.0" x2="219.0" y1="20" y2="470" class="grid-line"/><text x="219.0" y="486.0" class="axis-text" text-anchor="middle">15</text><line x1="292.0" x2="292.0" y1="20" y2="470" class="grid-line"/><text x="292.0" y="486.0" class="axis-text" text-anchor="middle">20</text><g class="row"><title>Lisbon area → Mérida
+kWh/100 km: 15.5
+km: 291.2
+Driving time: 2h38
+Avg. speed: 111 km/h
+Avg. temp.: 24 °C
+Energy used: 45.0 kWh</title><text x="0.0" y="18.0" class="group-text" text-anchor="start">OUTBOUND</text><text x="0.0" y="40.0" class="row-text" text-anchor="start">Lisbon area → Mérida</text><path d="M0.0,48.0h222.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-222.3z" class="bar s1"/><text x="232.3" y="59.0" class="value-text" text-anchor="start">15.5</text><rect x="0" y="26" width="340" height="46" class="hit"/></g><g class="row"><title>Mérida → Manzanares
+kWh/100 km: 14.2
+km: 327.8
+Driving time: 3h53
+Avg. speed: 84 km/h
+Avg. temp.: 21 °C
+Energy used: 46.4 kWh
+Note: includes an overnight stop</title><text x="0.0" y="86.0" class="row-text" text-anchor="start">Mérida → Manzanares</text><path d="M0.0,94.0h203.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-203.3z" class="bar s1"/><text x="213.3" y="105.0" class="value-text" text-anchor="start">14.2</text><rect x="0" y="72" width="340" height="46" class="hit"/></g><g class="row"><title>Manzanares → Villar de Chinchilla
+kWh/100 km: 16.8
+km: 204.4
+Driving time: 2h05
+Avg. speed: 98 km/h
+Avg. temp.: 25 °C
+Energy used: 34.4 kWh
+Note: includes a short supermarket stop</title><text x="0.0" y="132.0" class="row-text" text-anchor="start">Manzanares → Villar de Chinchilla</text><path d="M0.0,140.0h241.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-241.3z" class="bar s1"/><text x="251.3" y="151.0" class="value-text" text-anchor="start">16.8</text><rect x="0" y="118" width="340" height="46" class="hit"/></g><g class="row"><title>Villar de Chinchilla → Benidorm
+kWh/100 km: 13.3
+km: 172.5
+Driving time: 1h41
+Avg. speed: 102 km/h
+Avg. temp.: 26 °C
+Energy used: 22.9 kWh</title><text x="0.0" y="178.0" class="row-text" text-anchor="start">Villar de Chinchilla → Benidorm</text><path d="M0.0,186.0h190.2a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-190.2z" class="bar s1"/><text x="200.2" y="197.0" class="value-text" text-anchor="start">13.3</text><rect x="0" y="164" width="340" height="46" class="hit"/></g><g class="row"><title>Benidorm → Villar de Chinchilla
+kWh/100 km: 18.3
+km: 172.7
+Driving time: 1h43
+Avg. speed: 101 km/h
+Avg. temp.: 27 °C
+Energy used: 31.6 kWh</title><text x="0.0" y="232.0" class="group-text" text-anchor="start">RETURN</text><text x="0.0" y="254.0" class="row-text" text-anchor="start">Benidorm → Villar de Chinchilla</text><path d="M0.0,262.0h263.2a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-263.2z" class="bar s2"/><text x="273.2" y="273.0" class="value-text" text-anchor="start">18.3</text><rect x="0" y="240" width="340" height="46" class="hit"/></g><g class="row"><title>Villar de Chinchilla → Ocaña
+kWh/100 km: 14.5
+km: 255.6
+Driving time: 2h15
+Avg. speed: 114 km/h
+Avg. temp.: 31 °C
+Energy used: 37.0 kWh</title><text x="0.0" y="300.0" class="row-text" text-anchor="start">Villar de Chinchilla → Ocaña</text><path d="M0.0,308.0h207.7a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-207.7z" class="bar s2"/><text x="217.7" y="319.0" class="value-text" text-anchor="start">14.5</text><rect x="0" y="286" width="340" height="46" class="hit"/></g><g class="row"><title>Ocaña → Oropesa
+kWh/100 km: 14.2
+km: 183.4
+Driving time: 1h55
+Avg. speed: 96 km/h
+Avg. temp.: 36 °C
+Energy used: 26.1 kWh
+Note: includes a short break</title><text x="0.0" y="346.0" class="row-text" text-anchor="start">Ocaña → Oropesa</text><path d="M0.0,354.0h203.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-203.3z" class="bar s2"/><text x="213.3" y="365.0" class="value-text" text-anchor="start">14.2</text><rect x="0" y="332" width="340" height="46" class="hit"/></g><g class="row"><title>Oropesa → Castelo Branco
+kWh/100 km: 15.0
+km: 235.6
+Driving time: 2h44
+Avg. speed: 86 km/h
+Avg. temp.: 36 °C
+Energy used: 35.4 kWh</title><text x="0.0" y="392.0" class="row-text" text-anchor="start">Oropesa → Castelo Branco</text><path d="M0.0,400.0h215.0a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-215.0z" class="bar s2"/><text x="225.0" y="411.0" class="value-text" text-anchor="start">15.0</text><rect x="0" y="378" width="340" height="46" class="hit"/></g><g class="row"><title>Castelo Branco → Lisbon area
+kWh/100 km: 15.4
+km: 189.8
+Driving time: 1h47
+Avg. speed: 106 km/h
+Avg. temp.: 23 °C
+Energy used: 29.3 kWh</title><text x="0.0" y="438.0" class="row-text" text-anchor="start">Castelo Branco → Lisbon area</text><path d="M0.0,446.0h220.8a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-220.8z" class="bar s2"/><text x="230.8" y="457.0" class="value-text" text-anchor="start">15.4</text><rect x="0" y="424" width="340" height="46" class="hit"/></g><line x1="221.9" x2="221.9" y1="20" y2="470" class="ref-line"/><text x="221.9" y="12.0" class="ref-text" text-anchor="end">Trip average 15.2</text></svg></div></figure>
+<p class="chart-caption">Hover over a bar for distance, speed, temperature and energy used.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Leg</th>
+<th style="text-align: right;">km</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">km/h</th>
+<th style="text-align: right;">°C</th>
+<th style="text-align: right;">kWh/100 km</th>
+<th style="text-align: right;">Battery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Outbound</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lisbon area → Mérida</td>
+<td style="text-align: right;">291</td>
+<td style="text-align: right;">2h38</td>
+<td style="text-align: right;">111</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15.5</td>
+<td style="text-align: right;">87% → 32%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mérida → Manzanares (overnight stop)</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">3h53</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">80% → 23%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Manzanares → Villar de Chinchilla</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">2h05</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">68% → 26%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Villar de Chinchilla → Benidorm</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">1h41</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">13.3</td>
+<td style="text-align: right;">84% → 56%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Return</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Benidorm → Villar de Chinchilla</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">1h43</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">18.3</td>
+<td style="text-align: right;">54% → 15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Villar de Chinchilla → Ocaña</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">2h15</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">14.5</td>
+<td style="text-align: right;">74% → 29%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ocaña → Oropesa</td>
+<td style="text-align: right;">183</td>
+<td style="text-align: right;">1h55</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">14.2</td>
+<td style="text-align: right;">80% → 48%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oropesa → Castelo Branco</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">2h44</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">77% → 34%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Castelo Branco → Lisbon area</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">1h47</td>
+<td style="text-align: right;">106</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">15.4</td>
+<td style="text-align: right;">96% → 60%</td>
+</tr>
+</tbody>
+</table>
+<p>What stands out:</p>
+<ul>
+<li><strong>Elevation beats speed.</strong> The same road between Benidorm and Villar de Chinchilla cost <strong>18.3 kWh/100 km</strong> going up and only <strong>13.3</strong> coming down. Benidorm is at sea level and the La Mancha plateau sits several hundred metres higher; that climb shows up clearly in the numbers, and the descent gives most of it back.</li>
+<li><strong>Speed matters less than I expected, at these temperatures.</strong> The fastest leg (Villar de Chinchilla → Ocaña, 114 km/h average) came in at 14.5 kWh/100 km, below the trip average. Over long, flat motorway stretches the Model 3 is remarkably efficient, even fully loaded and cruising at the 120 km/h limit.</li>
+<li><strong>Heat costs little.</strong> Ocaña → Oropesa ran at 36 °C with the AC working hard and still averaged 14.2 kWh/100 km. Cabin cooling is a small share of the energy compared with aerodynamics and elevation.</li>
+</ul>
+<h2>Charging</h2>
+<figure class="trip-chart"><div class="chart-wide"><div class="chart-panel"><p class="chart-panel-title">Outbound · Lisbon area → Benidorm</p><svg viewBox="0 0 640 200" role="img" aria-label="Battery level along the route, by distance driven (Outbound)"><line x1="38" x2="630" y1="176.0" y2="176.0" class="axis-line"/><text x="32.0" y="180.0" class="axis-text" text-anchor="end">0%</text><line x1="38" x2="630" y1="138.5" y2="138.5" class="grid-line"/><text x="32.0" y="142.5" class="axis-text" text-anchor="end">25%</text><line x1="38" x2="630" y1="101.0" y2="101.0" class="grid-line"/><text x="32.0" y="105.0" class="axis-text" text-anchor="end">50%</text><line x1="38" x2="630" y1="63.5" y2="63.5" class="grid-line"/><text x="32.0" y="67.5" class="axis-text" text-anchor="end">75%</text><line x1="38" x2="630" y1="26.0" y2="26.0" class="grid-line"/><text x="32.0" y="30.0" class="axis-text" text-anchor="end">100%</text><text x="38.0" y="194.0" class="axis-text" text-anchor="start">0</text><text x="91.8" y="194.0" class="axis-text" text-anchor="middle">100</text><text x="145.6" y="194.0" class="axis-text" text-anchor="middle">200</text><text x="199.5" y="194.0" class="axis-text" text-anchor="middle">300</text><text x="253.3" y="194.0" class="axis-text" text-anchor="middle">400</text><text x="307.1" y="194.0" class="axis-text" text-anchor="middle">500</text><text x="360.9" y="194.0" class="axis-text" text-anchor="middle">600</text><text x="414.7" y="194.0" class="axis-text" text-anchor="middle">700</text><text x="468.5" y="194.0" class="axis-text" text-anchor="middle">800</text><text x="522.4" y="194.0" class="axis-text" text-anchor="middle">900</text><text x="576.2" y="194.0" class="axis-text" text-anchor="middle">1,000</text><text x="630.0" y="194.0" class="axis-text" text-anchor="end">km</text><path d="M38.0,45.5L194.7,128.0L194.7,56.0L194.7,56.0L371.1,141.5L371.1,72.5L371.1,74.0L481.1,137.0L481.1,50.0L481.1,50.0L574.0,92.0L574.0,176.0L38.0,176.0z" class="area s1"/><path d="M38.0,45.5L194.7,128.0L194.7,56.0L194.7,56.0L371.1,141.5L371.1,72.5L371.1,74.0L481.1,137.0L481.1,50.0L481.1,50.0L574.0,92.0" class="line s1"/><g class="mark"><title>Mérida
+km: 291
+Battery: 32% → 80%
+Charged: 39.0 kWh · 26 min
+Cost: 11.34 €</title><circle cx="194.7" cy="56.0" r="4" class="dot s1"/><circle cx="194.7" cy="56.0" r="14" class="hit"/></g><text x="176.2" y="16.0" class="mark-text" text-anchor="start">Mérida</text><g class="mark"><title>Manzanares
+km: 619
+Battery: 25% → 69%
+Charged: 35.3 kWh · 19 min
+Cost: 11.75 €</title><circle cx="371.1" cy="72.5" r="4" class="dot s1"/><circle cx="371.1" cy="72.5" r="14" class="hit"/></g><text x="340.3" y="16.0" class="mark-text" text-anchor="start">Manzanares</text><g class="mark"><title>Villar de Chinchilla
+km: 823
+Battery: 26% → 84%
+Charged: 47.2 kWh · 32 min
+Cost: 15.80 €</title><circle cx="481.1" cy="50.0" r="4" class="dot s1"/><circle cx="481.1" cy="50.0" r="14" class="hit"/></g><text x="419.5" y="16.0" class="mark-text" text-anchor="start">Villar de Chinchilla</text></svg></div><div class="chart-panel"><p class="chart-panel-title">Return · Benidorm → Lisbon area</p><svg viewBox="0 0 640 200" role="img" aria-label="Battery level along the route, by distance driven (Return)"><line x1="38" x2="630" y1="176.0" y2="176.0" class="axis-line"/><text x="32.0" y="180.0" class="axis-text" text-anchor="end">0%</text><line x1="38" x2="630" y1="138.5" y2="138.5" class="grid-line"/><text x="32.0" y="142.5" class="axis-text" text-anchor="end">25%</text><line x1="38" x2="630" y1="101.0" y2="101.0" class="grid-line"/><text x="32.0" y="105.0" class="axis-text" text-anchor="end">50%</text><line x1="38" x2="630" y1="63.5" y2="63.5" class="grid-line"/><text x="32.0" y="67.5" class="axis-text" text-anchor="end">75%</text><line x1="38" x2="630" y1="26.0" y2="26.0" class="grid-line"/><text x="32.0" y="30.0" class="axis-text" text-anchor="end">100%</text><text x="38.0" y="194.0" class="axis-text" text-anchor="start">0</text><text x="91.8" y="194.0" class="axis-text" text-anchor="middle">100</text><text x="145.6" y="194.0" class="axis-text" text-anchor="middle">200</text><text x="199.5" y="194.0" class="axis-text" text-anchor="middle">300</text><text x="253.3" y="194.0" class="axis-text" text-anchor="middle">400</text><text x="307.1" y="194.0" class="axis-text" text-anchor="middle">500</text><text x="360.9" y="194.0" class="axis-text" text-anchor="middle">600</text><text x="414.7" y="194.0" class="axis-text" text-anchor="middle">700</text><text x="468.5" y="194.0" class="axis-text" text-anchor="middle">800</text><text x="522.4" y="194.0" class="axis-text" text-anchor="middle">900</text><text x="576.2" y="194.0" class="axis-text" text-anchor="middle">1,000</text><text x="630.0" y="194.0" class="axis-text" text-anchor="end">km</text><path d="M38.0,95.0L130.9,153.5L130.9,65.0L130.9,65.0L268.5,132.5L268.5,56.0L268.5,56.0L367.2,104.0L367.2,60.5L367.2,60.5L494.0,125.0L494.0,32.0L494.0,32.0L596.1,86.0L596.1,176.0L38.0,176.0z" class="area s2"/><path d="M38.0,95.0L130.9,153.5L130.9,65.0L130.9,65.0L268.5,132.5L268.5,56.0L268.5,56.0L367.2,104.0L367.2,60.5L367.2,60.5L494.0,125.0L494.0,32.0L494.0,32.0L596.1,86.0" class="line s2"/><g class="mark"><title>Villar de Chinchilla
+km: 173
+Battery: 15% → 74%
+Charged: 48.1 kWh · 26 min
+Cost: 17.50 €</title><circle cx="130.9" cy="65.0" r="4" class="dot s2"/><circle cx="130.9" cy="65.0" r="14" class="hit"/></g><text x="69.3" y="16.0" class="mark-text" text-anchor="start">Villar de Chinchilla</text><g class="mark"><title>Ocaña
+km: 428
+Battery: 29% → 80%
+Charged: 41.7 kWh · 27 min
+Cost: 15.03 €</title><circle cx="268.5" cy="56.0" r="4" class="dot s2"/><circle cx="268.5" cy="56.0" r="14" class="hit"/></g><text x="253.1" y="16.0" class="mark-text" text-anchor="start">Ocaña</text><g class="mark"><title>Oropesa
+km: 612
+Battery: 48% → 77%
+Charged: 24.1 kWh · 16 min
+Cost: 8.58 €</title><circle cx="367.2" cy="60.5" r="4" class="dot s2"/><circle cx="367.2" cy="60.5" r="14" class="hit"/></g><text x="345.6" y="16.0" class="mark-text" text-anchor="start">Oropesa</text><g class="mark"><title>Castelo Branco
+km: 847
+Battery: 34% → 96%
+Charged: 51.0 kWh · 48 min
+Cost: 22.04 €</title><circle cx="494.0" cy="32.0" r="4" class="dot s2"/><circle cx="494.0" cy="32.0" r="14" class="hit"/></g><text x="450.9" y="16.0" class="mark-text" text-anchor="start">Castelo Branco</text></svg></div></div><div class="chart-narrow"><div class="chart-panel"><p class="chart-panel-title">Outbound · Lisbon area → Benidorm</p><svg viewBox="0 0 340 200" role="img" aria-label="Battery level along the route, by distance driven (Outbound)"><line x1="38" x2="330" y1="176.0" y2="176.0" class="axis-line"/><text x="32.0" y="180.0" class="axis-text" text-anchor="end">0%</text><line x1="38" x2="330" y1="138.5" y2="138.5" class="grid-line"/><text x="32.0" y="142.5" class="axis-text" text-anchor="end">25%</text><line x1="38" x2="330" y1="101.0" y2="101.0" class="grid-line"/><text x="32.0" y="105.0" class="axis-text" text-anchor="end">50%</text><line x1="38" x2="330" y1="63.5" y2="63.5" class="grid-line"/><text x="32.0" y="67.5" class="axis-text" text-anchor="end">75%</text><line x1="38" x2="330" y1="26.0" y2="26.0" class="grid-line"/><text x="32.0" y="30.0" class="axis-text" text-anchor="end">100%</text><text x="38.0" y="194.0" class="axis-text" text-anchor="start">0</text><text x="104.4" y="194.0" class="axis-text" text-anchor="middle">250</text><text x="170.7" y="194.0" class="axis-text" text-anchor="middle">500</text><text x="237.1" y="194.0" class="axis-text" text-anchor="middle">750</text><text x="330.0" y="194.0" class="axis-text" text-anchor="end">km</text><path d="M38.0,45.5L115.3,128.0L115.3,56.0L115.3,56.0L202.3,141.5L202.3,72.5L202.3,74.0L256.6,137.0L256.6,50.0L256.6,50.0L302.4,92.0L302.4,176.0L38.0,176.0z" class="area s1"/><path d="M38.0,45.5L115.3,128.0L115.3,56.0L115.3,56.0L202.3,141.5L202.3,72.5L202.3,74.0L256.6,137.0L256.6,50.0L256.6,50.0L302.4,92.0" class="line s1"/><g class="mark"><title>Mérida
+km: 291
+Battery: 32% → 80%
+Charged: 39.0 kWh · 26 min
+Cost: 11.34 €</title><circle cx="115.3" cy="56.0" r="4" class="dot s1"/><circle cx="115.3" cy="56.0" r="14" class="hit"/></g><text x="96.8" y="16.0" class="mark-text" text-anchor="start">Mérida</text><g class="mark"><title>Manzanares
+km: 619
+Battery: 25% → 69%
+Charged: 35.3 kWh · 19 min
+Cost: 11.75 €</title><circle cx="202.3" cy="72.5" r="4" class="dot s1"/><circle cx="202.3" cy="72.5" r="14" class="hit"/></g><text x="171.5" y="16.0" class="mark-text" text-anchor="start">Manzanares</text><g class="mark"><title>Villar de Chinchilla
+km: 823
+Battery: 26% → 84%
+Charged: 47.2 kWh · 32 min
+Cost: 15.80 €</title><circle cx="256.6" cy="50.0" r="4" class="dot s1"/><circle cx="256.6" cy="50.0" r="14" class="hit"/></g></svg></div><div class="chart-panel"><p class="chart-panel-title">Return · Benidorm → Lisbon area</p><svg viewBox="0 0 340 200" role="img" aria-label="Battery level along the route, by distance driven (Return)"><line x1="38" x2="330" y1="176.0" y2="176.0" class="axis-line"/><text x="32.0" y="180.0" class="axis-text" text-anchor="end">0%</text><line x1="38" x2="330" y1="138.5" y2="138.5" class="grid-line"/><text x="32.0" y="142.5" class="axis-text" text-anchor="end">25%</text><line x1="38" x2="330" y1="101.0" y2="101.0" class="grid-line"/><text x="32.0" y="105.0" class="axis-text" text-anchor="end">50%</text><line x1="38" x2="330" y1="63.5" y2="63.5" class="grid-line"/><text x="32.0" y="67.5" class="axis-text" text-anchor="end">75%</text><line x1="38" x2="330" y1="26.0" y2="26.0" class="grid-line"/><text x="32.0" y="30.0" class="axis-text" text-anchor="end">100%</text><text x="38.0" y="194.0" class="axis-text" text-anchor="start">0</text><text x="104.4" y="194.0" class="axis-text" text-anchor="middle">250</text><text x="170.7" y="194.0" class="axis-text" text-anchor="middle">500</text><text x="237.1" y="194.0" class="axis-text" text-anchor="middle">750</text><text x="330.0" y="194.0" class="axis-text" text-anchor="end">km</text><path d="M38.0,95.0L83.8,153.5L83.8,65.0L83.8,65.0L151.7,132.5L151.7,56.0L151.7,56.0L200.4,104.0L200.4,60.5L200.4,60.5L262.9,125.0L262.9,32.0L262.9,32.0L313.3,86.0L313.3,176.0L38.0,176.0z" class="area s2"/><path d="M38.0,95.0L83.8,153.5L83.8,65.0L83.8,65.0L151.7,132.5L151.7,56.0L151.7,56.0L200.4,104.0L200.4,60.5L200.4,60.5L262.9,125.0L262.9,32.0L262.9,32.0L313.3,86.0" class="line s2"/><g class="mark"><title>Villar de Chinchilla
+km: 173
+Battery: 15% → 74%
+Charged: 48.1 kWh · 26 min
+Cost: 17.50 €</title><circle cx="83.8" cy="65.0" r="4" class="dot s2"/><circle cx="83.8" cy="65.0" r="14" class="hit"/></g><text x="22.2" y="16.0" class="mark-text" text-anchor="start">Villar de Chinchilla</text><g class="mark"><title>Ocaña
+km: 428
+Battery: 29% → 80%
+Charged: 41.7 kWh · 27 min
+Cost: 15.03 €</title><circle cx="151.7" cy="56.0" r="4" class="dot s2"/><circle cx="151.7" cy="56.0" r="14" class="hit"/></g><g class="mark"><title>Oropesa
+km: 612
+Battery: 48% → 77%
+Charged: 24.1 kWh · 16 min
+Cost: 8.58 €</title><circle cx="200.4" cy="60.5" r="4" class="dot s2"/><circle cx="200.4" cy="60.5" r="14" class="hit"/></g><text x="178.8" y="16.0" class="mark-text" text-anchor="start">Oropesa</text><g class="mark"><title>Castelo Branco
+km: 847
+Battery: 34% → 96%
+Charged: 51.0 kWh · 48 min
+Cost: 22.04 €</title><circle cx="262.9" cy="32.0" r="4" class="dot s2"/><circle cx="262.9" cy="32.0" r="14" class="hit"/></g></svg></div></div></figure>
+<p class="chart-caption">Battery level by distance driven. Each jump is a Supercharger stop; hover over a marker for details.</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Supercharger</th>
+<th style="text-align: right;">Battery</th>
+<th style="text-align: right;">kWh</th>
+<th style="text-align: right;">Time</th>
+<th style="text-align: right;">Cost</th>
+<th style="text-align: right;">€/kWh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Outbound</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mérida (ES)</td>
+<td style="text-align: right;">32% → 80%</td>
+<td style="text-align: right;">39.0</td>
+<td style="text-align: right;">26 min</td>
+<td style="text-align: right;">€11.34</td>
+<td style="text-align: right;">0.290</td>
+</tr>
+<tr>
+<td style="text-align: left;">Manzanares (ES)</td>
+<td style="text-align: right;">25% → 69%</td>
+<td style="text-align: right;">35.3</td>
+<td style="text-align: right;">19 min</td>
+<td style="text-align: right;">€11.75</td>
+<td style="text-align: right;">0.333</td>
+</tr>
+<tr>
+<td style="text-align: left;">Villar de Chinchilla (ES)</td>
+<td style="text-align: right;">26% → 84%</td>
+<td style="text-align: right;">47.2</td>
+<td style="text-align: right;">32 min</td>
+<td style="text-align: right;">€15.80</td>
+<td style="text-align: right;">0.335</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Return</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Villar de Chinchilla (ES)</td>
+<td style="text-align: right;">15% → 74%</td>
+<td style="text-align: right;">48.1</td>
+<td style="text-align: right;">26 min</td>
+<td style="text-align: right;">€17.50</td>
+<td style="text-align: right;">0.364</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ocaña (ES)</td>
+<td style="text-align: right;">29% → 80%</td>
+<td style="text-align: right;">41.7</td>
+<td style="text-align: right;">27 min</td>
+<td style="text-align: right;">€15.03</td>
+<td style="text-align: right;">0.360</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oropesa (ES)</td>
+<td style="text-align: right;">48% → 77%</td>
+<td style="text-align: right;">24.1</td>
+<td style="text-align: right;">16 min</td>
+<td style="text-align: right;">€8.58</td>
+<td style="text-align: right;">0.356</td>
+</tr>
+<tr>
+<td style="text-align: left;">Castelo Branco (PT)</td>
+<td style="text-align: right;">34% → 96%</td>
+<td style="text-align: right;">51.0</td>
+<td style="text-align: right;">48 min</td>
+<td style="text-align: right;">€22.04</td>
+<td style="text-align: right;">0.432</td>
+</tr>
+</tbody>
+</table>
+<p>A few notes from the road:</p>
+<ul>
+<li><strong>Stops lined up with breaks.</strong> Most stops were 16 to 30 minutes, which is about how long a coffee, a bathroom break and stretching your legs take anyway. I never waited for the car: every time I got back to it, it already had more charge than the next leg needed.</li>
+<li><strong>Castelo Branco was a dinner stop, not a charging stop.</strong> We crossed back into Portugal starving, so we went for steaks at Portugália in Fórum Castelo Branco, right next to the Superchargers, and I left the car charging for the whole meal. That's why it went up to 96%, far more than needed: I arrived in the Lisbon area with 60%. Above 80% charging slows down a lot (64 kW on average for that session, against 90 to 115 kW at the others), but it didn't cost us a minute. It was the most expensive stop of the trip, though: €0.432/kWh, against €0.29 to €0.36 in Spain.</li>
+<li><strong>No need to charge at the overnight stop.</strong> I left Mérida with 80%, which was enough to reach Manzanares the next day with 23% to spare.</li>
+<li><strong>Barely any loss while parked.</strong> The car sat for almost a week in Benidorm and lost only about 1% of battery.</li>
+<li><strong>Arriving low is fine when the charger is planned.</strong> I reached Villar de Chinchilla with 15% on the way back. That's more than enough margin when the car's navigation is routing you to a Supercharger and showing the predicted arrival level.</li>
+</ul>
+<h2>Low-emission zones: check before you go</h2>
+<p>Many Spanish cities now have low-emission zones (<em>Zonas de Bajas Emisiones</em>, ZBE), and Benidorm is one of them. Access is usually checked by cameras that read number plates. An electric car is normally allowed in, but a car registered abroad has no Spanish environmental label, so the system can't know it's electric unless the plate has been registered beforehand. Skip that step and you risk a fine arriving at home weeks later.</p>
+<p>The rules and the registration process change from city to city, so check the official site of each municipality you'll drive into before the trip.</p>
+<p>For Benidorm, these are the two sites I used:</p>
+<ul>
+<li><a href="https://en.visitbenidorm.es/ver/8201/zona-de-bajas-emisiones-en-benidorm-zbe.html/">Visit Benidorm: Low Emission Zone (ZBE)</a></li>
+<li><a href="https://www.race.es/zonas-de-bajas-emisiones/mapa-zbe-benidorm">RACE: Benidorm ZBE map</a> (in Spanish)</li>
+</ul>
+<p>In my case, I contacted the hotel, the Benidorm city council and the car park before leaving, to make sure everyone was aligned and everything would be properly registered as soon as I arrived. In the end, the hotel took the car's number plate and handled the authorisation for us.</p>
+<h2>Was it worth it?</h2>
+<p>In money, clearly: €102 in charging for just over 2,000 km, or about <strong>€5 per 100 km</strong> (not counting the difference between the 87% I left with and the 60% I came back with). For comparison, a diesel car using 5.0 L/100 km would cost <strong>€9 per 100 km at €1.80/L</strong> (about what diesel costs as I write this), or <strong>€10 per 100 km at €2.00/L</strong> (what it cost at the cheapest stations at the time of the trip). That's €183 to €203 for the same trip, roughly double.</p>
+<p>In time, the cost was about three hours of charging over three days of driving. All of it overlapped with breaks we would have taken anyway, coffee, lunch or dinner, so in practice the charging didn't add any time to the trip.</p>
+<p>For me, the more interesting result is the data itself: seeing in numbers how much more elevation matters than speed or temperature. I'll keep doing these reports for future trips, and the tooling for them (a small script that turns TeslaMate data into anonymised per-leg numbers) will probably get its own post.</p>
+    </div>
+
+    <ul class="tags">
+        <li><a href="https://nabais.eu/blog/tag/tesla.html">#tesla</a></li>
+        <li><a href="https://nabais.eu/blog/tag/model-3.html">#model-3</a></li>
+        <li><a href="https://nabais.eu/blog/tag/road-trip.html">#road-trip</a></li>
+        <li><a href="https://nabais.eu/blog/tag/teslamate.html">#teslamate</a></li>
+        <li><a href="https://nabais.eu/blog/tag/charging.html">#charging</a></li>
+    </ul>
+
+    <p class="back-link"><a href="https://nabais.eu/blog/">← All posts</a></p>
+</article>
+            </main>
+<footer class="site-footer">
+    <p>Found an issue? <a href="https://github.com/luisnabais/luisnabais.github.io/issues" target="_blank" rel="noopener">Let me know</a>.</p>
+    <p>Licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a>.</p>
+</footer>        </div>
+    </div>
+    <script>
+        /* Light/dark toggle: follows the system until the visitor picks one */
+        (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-toggle');
+            if (!button) return;
+            button.addEventListener('click', function () {
+                var current = root.dataset.theme ||
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                var next = current === 'dark' ? 'light' : 'dark';
+                root.dataset.theme = next;
+                try { localStorage.setItem('theme', next); } catch (e) {}
+            });
+        })();
+    </script>
+</body>
+
+</html>

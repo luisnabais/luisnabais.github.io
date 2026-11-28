@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        /* Apply the saved theme before the page renders, to avoid a flash */
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+    <title>Blog - Luís Nabais</title>
+    <meta name="description" content="DevOps engineer focado em observabilidade, especialista em Linux. Apaixonado por Open Source, corrida, fitness, mobilidade elétrica e viagens.">
+    <link rel="alternate" hreflang="en" href="https://nabais.eu/blog/">
+    <link rel="alternate" type="application/atom+xml" href="https://nabais.eu/feeds/all.atom.xml" title="Luís Nabais">
+    <link rel="stylesheet" href="https://nabais.eu/theme/css/style.css">
+    <!-- Font Awesome: core + brand icons only (no solid/regular sets needed) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css" integrity="sha512-m0oLz1v7KqlXtoyxY2LmR11D1iUnjOykxdeLg2FjtwKwPW78NYG5/XETzS+KDekWZqZIRsQNhPwpQuxtOQ4+nw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Without JavaScript the theme follows the system setting; hide the toggle -->
+    <noscript><style>.theme-toggle { display: none; }</style></noscript>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+<div class="sidebar-inner">
+    <a href="https://nabais.eu/pt/" class="avatar-link">
+        <img class="avatar" src="https://nabais.eu/images/profile.png" alt="Luís Nabais" width="128" height="128">
+    </a>
+
+    <h1 class="site-title"><a href="https://nabais.eu/pt/">Luís Nabais</a></h1>
+
+    <p class="site-subtitle"> 🇵🇹 DevOps engineer focado em observabilidade, especialista em Linux.<br />Apaixonado por Open Source, corrida, fitness, mobilidade elétrica e viagens.</p>
+
+    <nav class="site-nav" aria-label="Main">
+        <ul>
+            <li><a href="https://nabais.eu/pt/">Início</a></li>
+            <li><a href="https://nabais.eu/pt/blog/">Blog</a></li>
+        </ul>
+    </nav>
+
+    <ul class="social">
+        <li>
+            <a href="https://linkedin.com/in/luisnabais" rel="me noopener" target="_blank" title="Linkedin" aria-label="Linkedin">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://x.com/luis_nabais" rel="me noopener" target="_blank" title="X-twitter" aria-label="X-twitter">
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://github.com/luisnabais" rel="me noopener" target="_blank" title="Github" aria-label="Github">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://gitlab.com/luisnabais" rel="me noopener" target="_blank" title="Gitlab" aria-label="Gitlab">
+                <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://codeberg.org/luisnabais" rel="me noopener" target="_blank" title="Codeberg" aria-label="Codeberg">
+                <i class="fa-brands fa-codeberg" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+            <a href="https://ts.la/lus825169" rel="sponsored noopener" target="_blank" title="Tesla referral" aria-label="Tesla referral">
+                <i class="fa-brands fa-tesla" aria-hidden="true"></i>
+            </a>
+        </li>
+    </ul>
+
+    <div class="sidebar-controls">
+        <nav class="lang-switch" aria-label="Idioma">
+            <span class="lang-option is-current" aria-current="true" title="Português"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="#ffe900"/><path d="M9.6 7.6h4.8v3.6a2.4 2.4 0 0 1-4.8 0z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg><span>PT</span></span>
+            <a class="lang-option" href="https://nabais.eu/blog/" hreflang="en" lang="en" title="English"><svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="flag-uk-clip"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path d="M-5 0h70v40H-5z" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" clip-path="url(#flag-uk-clip)" stroke="#c8102e" stroke-width="5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg><span>EN</span></a>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro" title="Alternar tema claro/escuro">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+        </button>
+    </div>
+</div>        </aside>
+        <div class="main">
+            <main class="content">
+<header class="page-header">
+    <h1 class="page-title">Blog</h1>
+    <ul class="tags tags-top">
+        <li><a href="https://nabais.eu/pt/blog/category/electric-mobility.html">Mobilidade Elétrica</a></li>
+    </ul>
+</header>
+
+<ul class="post-list">
+    <li class="post-item">
+        <p class="meta">
+            <time datetime="2026-11-27T10:00:00+00:00">27 de novembro de 2026</time>
+<span aria-hidden="true">·</span> <a href="https://nabais.eu/pt/blog/category/electric-mobility.html">Mobilidade Elétrica</a>        </p>
+        <h2 class="post-title"><a href="https://nabais.eu/pt/blog/lisbon-benidorm-model-3-road-trip.html">De Lisboa a Benidorm e volta num Model 3: uma viagem em números</a></h2>
+        <div class="post-summary"><p>Pouco mais de 2000 km entre Portugal e Espanha num Tesla Model 3 Long Range RWD, com cada troço e cada paragem num Supercharger medidos pelo TeslaMate: consumos, tempos de carregamento e quanto custou tudo.</p></div>
+    </li>
+</ul>            </main>
+<footer class="site-footer">
+    <p>Encontraste algum problema? <a href="https://github.com/luisnabais/luisnabais.github.io/issues" target="_blank" rel="noopener">Avisa-me</a>.</p>
+    <p>Licenciado sob a <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU GPL v3</a>.</p>
+</footer>        </div>
+    </div>
+    <script>
+        /* Light/dark toggle: follows the system until the visitor picks one */
+        (function () {
+            var root = document.documentElement;
+            var button = document.getElementById('theme-toggle');
+            if (!button) return;
+            button.addEventListener('click', function () {
+                var current = root.dataset.theme ||
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                var next = current === 'dark' ? 'light' : 'dark';
+                root.dataset.theme = next;
+                try { localStorage.setItem('theme', next); } catch (e) {}
+            });
+        })();
+    </script>
+</body>
+
+</html>

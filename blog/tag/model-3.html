@@ -12,13 +12,16 @@
             if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
         } catch (e) {}
     </script>
-    <title>First Article - Luís Nabais</title>
-    <meta name="description" content="A brief summary of the article">
+    <title>#model-3 - Luís Nabais</title>
+    <meta name="description" content="DevOps engineer focused on observability, Linux specialist. Passionate about Open Source, running, fitness, electric mobility and travelling.">
+    <link rel="alternate" hreflang="pt" href="https://nabais.eu/pt/blog/tag/model-3.html">
     <link rel="alternate" type="application/atom+xml" href="https://nabais.eu/feeds/all.atom.xml" title="Luís Nabais">
     <link rel="stylesheet" href="https://nabais.eu/theme/css/style.css">
     <!-- Font Awesome: core + brand icons only (no solid/regular sets needed) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css" integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css" integrity="sha512-m0oLz1v7KqlXtoyxY2LmR11D1iUnjOykxdeLg2FjtwKwPW78NYG5/XETzS+KDekWZqZIRsQNhPwpQuxtOQ4+nw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Without JavaScript the theme follows the system setting; hide the toggle -->
+    <noscript><style>.theme-toggle { display: none; }</style></noscript>
 </head>
 
 <body>
@@ -35,8 +38,8 @@
 
     <nav class="site-nav" aria-label="Main">
         <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/blog">Blog</a></li>
+            <li><a href="https://nabais.eu/">Home</a></li>
+            <li><a href="https://nabais.eu/blog/">Blog</a></li>
         </ul>
     </nav>
 
@@ -73,33 +76,40 @@
         </li>
     </ul>
 
-    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-        </svg>
-    </button>
+    <div class="sidebar-controls">
+        <nav class="lang-switch" aria-label="Language">
+            <a class="lang-option" href="https://nabais.eu/pt/blog/tag/model-3.html" hreflang="pt" lang="pt" title="Português"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="12" height="20" fill="#046a38"/><rect x="12" width="18" height="20" fill="#da291c"/><circle cx="12" cy="10" r="4.6" fill="#ffe900"/><path d="M9.6 7.6h4.8v3.6a2.4 2.4 0 0 1-4.8 0z" fill="#fff" stroke="#da291c" stroke-width=".8"/></svg><span>PT</span></a>
+            <span class="lang-option is-current" aria-current="true" title="English"><svg class="flag" viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="flag-uk-clip"><path d="M30 20h30v20zv20H0zH0V0zV0h30z"/></clipPath><path d="M-5 0h70v40H-5z" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" clip-path="url(#flag-uk-clip)" stroke="#c8102e" stroke-width="5"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="7"/></svg><span>EN</span></span>
+        </nav>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+        </button>
+    </div>
 </div>        </aside>
         <div class="main">
             <main class="content">
-<article>
-    <header class="page-header">
+<header class="page-header">
+    <p class="meta">Tag</p>
+    <h1 class="page-title">#model-3</h1>
+</header>
+
+<ul class="post-list">
+    <li class="post-item">
         <p class="meta">
-            <time datetime="2024-10-22T10:00:00+01:00">Tue 22 October 2024</time>
-<span aria-hidden="true">·</span> Test Category        </p>
-        <h1 class="page-title">First Article</h1>
-    </header>
-
-    <div class="prose">
-        <p>Article content goes here...</p>
-    </div>
-
-
-    <p class="back-link"><a href="https://nabais.eu/blog/">← All posts</a></p>
-</article>
+            <time datetime="2026-11-27T10:00:00+00:00">27 November 2026</time>
+<span aria-hidden="true">·</span> <a href="https://nabais.eu/blog/category/electric-mobility.html">Electric Mobility</a>        </p>
+        <h2 class="post-title"><a href="https://nabais.eu/blog/lisbon-benidorm-model-3-road-trip.html">Lisbon to Benidorm and back in a Model 3: a road trip in numbers</a></h2>
+        <div class="post-summary"><p>Just over 2,000 km across Portugal and Spain in a Tesla Model 3 Long Range RWD, with every leg and every Supercharger stop measured by TeslaMate: consumption, charging times and what it all cost.</p></div>
+    </li>
+</ul>
+<p class="back-link"><a href="https://nabais.eu/blog/">← All posts</a></p>
             </main>
 <footer class="site-footer">
     <p>Found an issue? <a href="https://github.com/luisnabais/luisnabais.github.io/issues" target="_blank" rel="noopener">Let me know</a>.</p>
