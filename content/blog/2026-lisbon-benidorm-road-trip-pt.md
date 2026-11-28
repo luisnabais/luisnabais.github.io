@@ -1,6 +1,7 @@
 Title: De Lisboa a Benidorm e volta num Model 3: uma viagem em números
 Slug: lisbon-benidorm-model-3-road-trip
 Date: 2026-11-27 10:00
+Modified: 2026-11-28
 Lang: pt
 Category: Electric Mobility
 Tags: tesla, model-3, road-trip, teslamate, charging
@@ -24,6 +25,7 @@ Tudo o que se segue vem do [TeslaMate](https://github.com/teslamate-org/teslamat
 - **Ida:** 996 km em dois dias, com uma pernoita entre Mérida e Manzanares. 10h17 de condução e 77 minutos a carregar.
 - **Regresso:** 1037 km num só dia, cerca de 12h40 desde Benidorm até à zona de Lisboa. 10h24 de condução e 1h57 a carregar.
 - **Energia:** 286 kWh carregados em Superchargers, a uma média de **0,356 €/kWh**.
+- **Portagens:** cerca de 28 €, todas em Portugal: 22 € na ida (Lisboa a Elvas) e 6 € no regresso (Castelo Branco a Lisboa). Nenhuma portagem em Espanha.
 - **Carga:** quatro pessoas a bordo e as duas bagageiras, frontal e traseira, totalmente cheias.
 - **Condução:** sempre no limite de velocidade, a 120 km/h em autoestrada sempre que possível. Nunca abrandei para poupar bateria.
 - **Temperaturas:** entre 21 e 36 °C lá fora, com o ar condicionado sempre ligado nos 22 °C, a viagem toda.
@@ -78,6 +80,11 @@ Algumas notas da estrada:
 - **Quase nenhuma perda parado.** O carro esteve quase uma semana parado em Benidorm e perdeu apenas cerca de 1% de bateria.
 - **Chegar com pouca bateria não é problema quando o carregador está planeado.** No regresso cheguei a Villar de Chinchilla com 15%. É margem mais do que suficiente quando a navegação do carro te leva a um Supercharger e mostra a percentagem prevista à chegada.
 
+## Na estrada
+
+- **Mérida → Manzanares: estradas nacionais às escuras.** Grande parte deste troço foi feito em estradas nacionais, nem sempre no melhor estado, mas sempre muito vazias e muito escuras. Sem iluminação nenhuma, os faróis atraíam os insetos, e acertei em milhares deles. Sem exagero: cheguei ao destino com a frente do carro toda suja. É também o troço mais lento da tabela (84 km/h de média), o que ajuda a explicar o consumo baixo.
+- **Um caminho diferente no regresso.** Na volta viemos por outro caminho, maioritariamente em autoestrada. Mas, ao aproximarmo-nos de Portugal, a autoestrada do lado espanhol estava em péssimo estado: fizemos muitos quilómetros na via da esquerda, sem ninguém na da direita, porque a via da direita estava muito degradada, provavelmente por causa dos camiões. É o troço Oropesa → Castelo Branco, o segundo mais lento da viagem (86 km/h de média).
+
 ## Zonas de baixas emissões: informa-te antes de ir
 
 Muitas cidades espanholas têm agora zonas de baixas emissões (*Zonas de Bajas Emisiones*, ZBE), e Benidorm é uma delas. O acesso é normalmente controlado por câmaras que leem as matrículas. Um carro elétrico pode, em regra, entrar, mas um carro com matrícula estrangeira não tem o selo ambiental espanhol, por isso o sistema não sabe que é elétrico, a menos que a matrícula tenha sido registada previamente. Se saltares esse passo, arriscas-te a receber uma multa em casa semanas depois.
@@ -93,7 +100,7 @@ No meu caso, contactei o hotel, o município de Benidorm e o parque de estaciona
 
 ## Valeu a pena?
 
-Em dinheiro, claramente: 102 € em carregamentos para pouco mais de 2000 km, ou cerca de **5 € por cada 100 km** (sem contar a diferença entre os 87% com que saí e os 60% com que voltei). Para comparar, um carro a gasóleo a gastar 5,0 L/100 km custaria **9 € por cada 100 km a 1,80 €/L** (mais ou menos o preço atual do gasóleo), ou **10 € por cada 100 km a 2,00 €/L** (o preço nas bombas mais baratas na altura da viagem). Ou seja, entre 183 € e 203 € para a mesma viagem, cerca do dobro.
+Em dinheiro, claramente: 102 € em carregamentos para pouco mais de 2000 km, ou cerca de **5 € por cada 100 km** (sem contar a diferença entre os 87% com que saí e os 60% com que voltei). Para comparar, um carro a gasóleo a gastar 5,0 L/100 km custaria **9 € por cada 100 km a 1,80 €/L** (mais ou menos o preço atual do gasóleo), ou **10 € por cada 100 km a 2,00 €/L** (o preço nas bombas mais baratas na altura da viagem). Ou seja, entre 183 € e 203 € para a mesma viagem, cerca do dobro. As portagens (cerca de 28 €) seriam iguais para os dois carros, por isso deixei-as fora da comparação.
 
 Em tempo, o custo foram cerca de três horas a carregar em três dias de condução. Todo esse tempo coincidiu com pausas que teríamos feito de qualquer forma, para café, almoço ou jantar, por isso, na prática, os carregamentos não acrescentaram tempo nenhum à viagem.
 

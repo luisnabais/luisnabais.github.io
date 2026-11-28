@@ -1,6 +1,7 @@
 Title: Lisbon to Benidorm and back in a Model 3: a road trip in numbers
 Slug: lisbon-benidorm-model-3-road-trip
 Date: 2026-11-27 10:00
+Modified: 2026-11-28
 Lang: en
 Category: Electric Mobility
 Tags: tesla, model-3, road-trip, teslamate, charging
@@ -24,6 +25,7 @@ Everything below comes from [TeslaMate](https://github.com/teslamate-org/teslama
 - **Outbound:** 996 km over two days, with an overnight stop between Mérida and Manzanares. 10h17 of driving and 77 minutes of charging.
 - **Return:** 1,037 km in a single day, about 12h40 from Benidorm to the Lisbon area. 10h24 of driving and 1h57 of charging.
 - **Energy:** 286 kWh added at Superchargers, at an average of **€0.356/kWh**.
+- **Tolls:** about €28, all in Portugal: €22 on the way out (Lisbon to Elvas) and €6 on the way back (Castelo Branco to Lisbon). No tolls at all in Spain.
 - **Load:** four people on board and both trunks, front and rear, packed to the brim.
 - **Driving:** always at the speed limit, 120 km/h on motorways wherever possible. I never slowed down to save battery.
 - **Temperatures:** 21 to 36 °C outside, with the air conditioning on and set to 22 °C for the entire trip.
@@ -78,6 +80,11 @@ A few notes from the road:
 - **Barely any loss while parked.** The car sat for almost a week in Benidorm and lost only about 1% of battery.
 - **Arriving low is fine when the charger is planned.** I reached Villar de Chinchilla with 15% on the way back. That's more than enough margin when the car's navigation is routing you to a Supercharger and showing the predicted arrival level.
 
+## On the road
+
+- **Mérida → Manzanares: national roads in the dark.** Much of this leg was on national roads, not always in the best condition, but always very empty and very dark. With no street lighting at all, the headlights attracted insects, and I hit thousands of them. No exaggeration: I arrived with the whole front of the car covered. It's also the slowest leg in the table (84 km/h on average), which helps explain its low consumption.
+- **A different way home.** On the way back we took another route, mostly motorway. But as we approached the Portuguese border, the motorway on the Spanish side was in terrible shape: we drove for many kilometres in the left lane, with nobody in the right one, because the right lane was badly damaged, probably by lorries. That's the Oropesa → Castelo Branco leg, the second slowest of the trip (86 km/h on average).
+
 ## Low-emission zones: check before you go
 
 Many Spanish cities now have low-emission zones (*Zonas de Bajas Emisiones*, ZBE), and Benidorm is one of them. Access is usually checked by cameras that read number plates. An electric car is normally allowed in, but a car registered abroad has no Spanish environmental label, so the system can't know it's electric unless the plate has been registered beforehand. Skip that step and you risk a fine arriving at home weeks later.
@@ -93,7 +100,7 @@ In my case, I contacted the hotel, the Benidorm city council and the car park be
 
 ## Was it worth it?
 
-In money, clearly: €102 in charging for just over 2,000 km, or about **€5 per 100 km** (not counting the difference between the 87% I left with and the 60% I came back with). For comparison, a diesel car using 5.0 L/100 km would cost **€9 per 100 km at €1.80/L** (about what diesel costs as I write this), or **€10 per 100 km at €2.00/L** (what it cost at the cheapest stations at the time of the trip). That's €183 to €203 for the same trip, roughly double.
+In money, clearly: €102 in charging for just over 2,000 km, or about **€5 per 100 km** (not counting the difference between the 87% I left with and the 60% I came back with). For comparison, a diesel car using 5.0 L/100 km would cost **€9 per 100 km at €1.80/L** (about what diesel costs as I write this), or **€10 per 100 km at €2.00/L** (what it cost at the cheapest stations at the time of the trip). That's €183 to €203 for the same trip, roughly double. Tolls (about €28) would be the same for both cars, so I left them out of the comparison.
 
 In time, the cost was about three hours of charging over three days of driving. All of it overlapped with breaks we would have taken anyway, coffee, lunch or dinner, so in practice the charging didn't add any time to the trip.
 
