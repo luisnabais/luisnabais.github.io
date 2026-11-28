@@ -1,5 +1,6 @@
 PY?=
-PELICAN?=pelican
+# Use the project's virtualenv when it exists, so no need to activate it first
+PELICAN?=$(if $(wildcard $(CURDIR)/.venv/bin/pelican),$(CURDIR)/.venv/bin/pelican,pelican)
 PELICANOPTS=
 
 BASEDIR=$(CURDIR)
