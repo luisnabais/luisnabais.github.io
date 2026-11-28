@@ -9,6 +9,7 @@
     <header class="page-header">
         <p class="meta">
             <time datetime="{{ article.date.isoformat() }}">{{ article.date|lang_date(cur_lang) }}</time>
+            {% if article.modified and article.modified.date() != article.date.date() %}<span aria-hidden="true">·</span> {{ 'last_updated'|tr(cur_lang) }} <time datetime="{{ article.modified.isoformat() }}">{{ article.modified|lang_date(cur_lang) }}</time>{% endif %}
             {% if article.category %}<span aria-hidden="true">·</span> <a href="{{ SITEURL }}/{{ lang_root }}{{ article.category.url }}">{{ article.category|tr_label(cur_lang) }}</a>{% endif %}
         </p>
         <h1 class="page-title">{{ article.title }}</h1>
