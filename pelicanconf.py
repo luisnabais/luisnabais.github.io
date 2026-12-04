@@ -19,6 +19,17 @@ PAGE_PATHS = ['pages']
 ARTICLE_PATHS = ['blog']
 STATIC_PATHS = ['images', 'extra']
 
+# Favicons and web manifest are served from the site root
+EXTRA_PATH_METADATA = {
+    f'extra/{name}': {'path': name}
+    for name in ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png',
+                 'icon-192.png', 'icon-512.png', 'site.webmanifest']
+}
+
+# Brand (nabAIs): logo in the sidebar and image for link previews
+SITE_WORDMARK = 'nabais-logo.svg'   # in themes/nabais/static/img/
+OG_IMAGE = 'images/og-image.png'
+
 PAGE_URL = '{slug}.html'
 PAGE_SAVE_AS = '{slug}.html'
 ARTICLE_URL = 'blog/{slug}.html'

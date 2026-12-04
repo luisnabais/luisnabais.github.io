@@ -4,7 +4,15 @@
         <img class="avatar" src="{{ SITEURL }}/{{ SITELOGO }}" alt="{{ SITETITLE }}" width="128" height="128">
     </a>
 
+    {% if SITE_WORDMARK %}
+    <h1 class="site-title site-wordmark">
+        <a href="{{ SITEURL }}/{{ lang_root }}">
+            <img src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/img/{{ SITE_WORDMARK }}" alt="{{ SITETITLE }}" width="184" height="36">
+        </a>
+    </h1>
+    {% else %}
     <h1 class="site-title"><a href="{{ SITEURL }}/{{ lang_root }}">{{ SITETITLE }}</a></h1>
+    {% endif %}
 
     <p class="site-subtitle">{{ 'subtitle'|tr(cur_lang) }}</p>
 
